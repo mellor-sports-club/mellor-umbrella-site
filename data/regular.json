@@ -1,0 +1,19 @@
+{
+  "_about": "Regular weekly sessions at the club. Only times a section has published are given; where none is published, start is left empty and 'when' says roughly when, so the calendar never shows a guessed time. Each section should check its entries. Use 'from' and 'until' (YYYY-MM-DD) for seasonal sessions and 'except' for dates a session is off.",
+  "sessions": [
+    { "id": "bad-club-night", "day": "Mon", "start": "", "when": "Evening", "sport": "badminton", "kind": "session",
+      "title": "Badminton club night", "where": "Sports hall", "note": "Senior session on the sprung floor. Visitors welcome. Ask the badminton section for times." },
+    { "id": "bad-over-50s", "day": "Tue", "start": "", "when": "Morning", "sport": "badminton", "kind": "session",
+      "title": "Over-50s badminton", "where": "Sports hall", "note": "Ask the badminton section for times." },
+    { "id": "bad-junior-wed", "day": "Wed", "start": "", "when": "Evening", "sport": "badminton", "kind": "session", "junior": true,
+      "title": "Junior badminton coaching", "where": "Sports hall", "note": "Ask the badminton section for times." },
+    { "id": "bad-junior-thu", "day": "Thu", "start": "", "when": "Evening", "sport": "badminton", "kind": "session", "junior": true,
+      "title": "Junior badminton coaching", "where": "Sports hall", "note": "Ask the badminton section for times." },
+    { "id": "ten-social-thu", "day": "Thu", "start": "", "when": "Morning", "sport": "tennis", "kind": "session",
+      "title": "Social tennis", "where": "Tennis courts", "note": "Turn up and play." },
+    { "id": "ten-social-sat", "day": "Sat", "start": "14:00", "sport": "tennis", "kind": "session",
+      "title": "Social tennis", "where": "Tennis courts", "note": "Turn up and play." },
+    { "id": "ten-floodlit-fri", "day": "Fri", "start": "18:30", "sport": "tennis", "kind": "session",
+      "title": "Floodlit courts free to members", "where": "Tennis courts", "note": "Juniors have the courts before 6.30pm." }
+  ]
+}

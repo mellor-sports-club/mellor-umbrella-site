@@ -1,0 +1,109 @@
+// Shared by every page: menu, club details from data/config.json, and the calendar loader.
+import { eventsFromRegular, sortEvents, londonParts, addDays, SPORTS, PLACES } from './calendar-core.js';
+
+export const $ = (s, el = document) => el.querySelector(s);
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
+
+let configP;
+export const config = () => (configP ||= fetch('/data/config.json').then((r) => r.json()));
+
+// menu on small screens
+const btn = $('.menu-btn');
+if (btn) btn.addEventListener('click', () => {
+  const nav = $('#nav'); const open = nav.classList.toggle('open');
+  btn.setAttribute('aria-expanded', String(open));
+});
+
+// the whole club calendar: the server's merged feed, or (if that is unreachable) the regular sessions only
+export async function loadCalendar(days = 120) {
+  try {
+    const r = await fetch('/api/calendar?days=' + days, { headers: { Accept: 'application/json' } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const data = await r.json();
+    if (!Array.isArray(data.events)) throw new Error('bad response');
+    return { ...data, live: true };
+  } catch (e) {
+    const today = londonParts().date;
+    const { sessions } = await fetch('/data/regular.json').then((r) => r.json());
+    const events = sortEvents(eventsFromRegular(sessions, addDays(today, -1), addDays(today, days)));
+    return { live: false, error: String(e.message || e), events, sources: [] };
+  }
+}
+
+// ── formatting
+const fmtDay = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const asUTC = (d) => new Date(d + 'T12:00:00Z');
+export function dayLabel(date) {
+  const today = londonParts().date;
+  if (date === today) return 'Today';
+  if (date === addDays(today, 1)) return 'Tomorrow';
+  return fmtDay.format(asUTC(date));
+}
+export const longDay = (date) => fmtDay.format(asUTC(date));
+export function clock(t) {
+  if (!t) return '';
+  let [h, m] = t.split(':').map(Number); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12;
+  return m ? `${h}.${String(m).padStart(2, '0')}${ap}` : `${h}${ap}`;
+}
+
+export function eventHTML(ev) {
+  const time = ev.start
+    ? `${clock(ev.start)}${ev.end ? `<small>to ${clock(ev.end)}</small>` : ''}`
+    : `${esc(ev.when || 'All day')}${ev.when && ev.source === 'regular' ? '<small>time to confirm</small>' : ''}`;
+  const title = safeUrl(ev.url) ? `<a href="${esc(ev.url)}" rel="noopener">${esc(ev.title)}</a>` : esc(ev.title);
+  return `<li class="ev">
+    <div class="time">${time}</div>
+    <div>
+      <div class="what">${title}</div>
+      <div class="meta">
+        <span class="tag c-${esc(ev.sport)}">${esc(SPORTS[ev.sport] || 'Club')}</span>
+        ${ev.place === 'away' ? `<span class="pill">${PLACES.away}</span>` : ''}
+        ${ev.junior ? '<span class="pill">Juniors</span>' : ''}
+        ${ev.where ? `<span>${esc(ev.where)}</span>` : ''}
+      </div>
+      ${ev.note ? `<div class="note">${esc(ev.note)}</div>` : ''}
+    </div>
+  </li>`;
+}
+
+export function agendaHTML(events) {
+  let out = ''; let last = '';
+  for (const ev of events) {
+    if (ev.date !== last) { out += `<li class="day">${esc(dayLabel(ev.date))}${dayLabel(ev.date) !== longDay(ev.date) ? `<small>${esc(longDay(ev.date))}</small>` : ''}</li>`; last = ev.date; }
+    out += eventHTML(ev);
+  }
+  return out;
+}
+
+// days left until a closing date (inclusive of the closing day)
+export function daysLeft(closes) {
+  const today = londonParts().date;
+  return Math.round((Date.parse(closes + 'T00:00:00Z') - Date.parse(today + 'T00:00:00Z')) / 86400000);
+}
+
+// consultation status, wherever a [data-consult] element appears
+config().then((c) => {
+  const k = c.consultation; if (!k) return;
+  const left = daysLeft(k.closes);
+  document.querySelectorAll('[data-consult-link]').forEach((a) => { a.href = k.url; });
+  document.querySelectorAll('[data-consult-status]').forEach((el) => {
+    el.textContent = left > 1 ? `Open until ${k.closesText}: ${left} days left.`
+      : left === 1 ? `Closes tomorrow, ${k.closesText}.`
+      : left === 0 ? 'Closes today.'
+      : `The consultation closed on ${k.closesText}. Thank you to everyone who took part.`;
+  });
+  document.querySelectorAll('[data-consult-open]').forEach((el) => { el.hidden = left < 0; });
+  document.querySelectorAll('[data-consult-closed]').forEach((el) => { el.hidden = left >= 0; });
+}).catch(() => {});
+
+// club contact details in the footer
+config().then((c) => {
+  document.querySelectorAll('[data-club-email]').forEach((a) => { a.href = 'mailto:' + c.club.email; a.textContent = c.club.email; });
+  document.querySelectorAll('[data-club-phone]').forEach((a) => { a.href = 'tel:' + c.club.phone.replace(/\s/g, ''); a.textContent = c.club.phone; });
+  document.querySelectorAll('[data-section-links]').forEach((ul) => {
+    ul.innerHTML = c.sections.map((s) => safeUrl(s.url)
+      ? `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></li>`
+      : `<li><a href="/whats-on.html?sport=${esc(s.id)}">${esc(s.name)}</a></li>`).join('');
+  });
+}).catch(() => {});

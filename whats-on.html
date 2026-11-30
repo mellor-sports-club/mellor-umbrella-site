@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&rsquo;s on at Mellor Sports Club</title>
+<meta name="description" content="Every match, session and event at Mellor Sports Club in one calendar: lacrosse, cricket, tennis, badminton and the clubhouse.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">M</span><span>Mellor Sports Club<small>Longhurst Lane &middot; since 1953</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html" aria-current="page">What&rsquo;s on</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+  </div>
+</header>
+<main id="main">
+<section class="band" style="padding-top:44px">
+  <div class="wrap">
+    <p class="eyebrow">The club calendar</p>
+    <h1 style="font-size:clamp(34px,5vw,52px)">What&rsquo;s on</h1>
+    <p class="lede">Every match, session and event at Mellor in one place. Choose what you want to see.</p>
+
+    <div class="wo" style="margin-top:28px">
+      <details class="filters" id="filters-box" open>
+        <summary>Filters <span id="f-active"></span></summary>
+      <form id="filters" aria-label="Filter the calendar" onsubmit="return false">
+        <fieldset>
+          <legend>Sport</legend>
+          <div class="chips" id="f-sport"></div>
+        </fieldset>
+        <fieldset>
+          <legend>What</legend>
+          <div class="chips" id="f-kind"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Where</legend>
+          <div class="chips" id="f-place">
+            <label class="chip plain"><input type="radio" name="place" value="" checked><span>Anywhere</span></label>
+            <label class="chip plain"><input type="radio" name="place" value="home"><span>At Mellor</span></label>
+            <label class="chip plain"><input type="radio" name="place" value="away"><span>Away</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Who</legend>
+          <div class="chips"><label class="chip plain"><input type="checkbox" id="f-junior"><span>Juniors only</span></label></div>
+        </fieldset>
+        <fieldset>
+          <legend><label for="f-q">Search</label></legend>
+          <input class="search" id="f-q" type="search" placeholder="Team, opponent, session&hellip;" autocomplete="off">
+        </fieldset>
+        <button class="link-btn" type="button" id="clear">Clear all filters</button>
+      </form>
+      </details>
+
+      <div>
+        <div class="toolbar">
+          <div class="seg" role="group" aria-label="View">
+            <button type="button" data-view="list" aria-pressed="true">List</button>
+            <button type="button" data-view="month" aria-pressed="false">Month</button>
+          </div>
+          <span class="count" id="count" aria-live="polite"></span>
+        </div>
+        <div id="out"><p class="small">Loading the club calendar&hellip;</p></div>
+        <div class="status" id="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Mellor Sports Club</h3>
+        <p>215 Longhurst Lane, Mellor, Stockport SK6 5PN</p>
+        <p><a data-club-email href="mailto:mellorsportsclub@hotmail.com">mellorsportsclub@hotmail.com</a><br><a data-club-phone href="tel:07541800108">07541 800108</a></p>
+      </div>
+      <div>
+        <h3>Our sports</h3>
+        <ul data-section-links>
+          <li><a href="/whats-on.html?sport=lacrosse">Lacrosse</a></li><li><a href="/whats-on.html?sport=cricket">Cricket</a></li>
+          <li><a href="/whats-on.html?sport=tennis">Tennis</a></li><li><a href="/whats-on.html?sport=badminton">Badminton</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>The club</h3>
+        <ul>
+          <li><a href="/whats-on.html">What&rsquo;s on</a></li>
+          <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
+          <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results.</p>
+  </div>
+</footer>
+<script type="module" src="/assets/whats-on.js"></script>
+</body>
+</html>

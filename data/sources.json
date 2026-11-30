@@ -1,0 +1,25 @@
+{
+  "_about": "Calendar feeds the What's On page merges. Each is an iCalendar (.ics) address. Set enabled to false to switch one off without deleting it. sport, kind, place and junior are optional: when left out they are worked out from each event's title. redact replaces every title from that feed (used for private bookings, so no hirer's name is ever shown).",
+  "sources": [
+    { "id": "lax-men", "name": "Lacrosse: Men", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/men.ics", "sport": "lacrosse", "kind": "match", "enabled": true },
+    { "id": "lax-lad", "name": "Lacrosse: Women", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/lad.ics", "sport": "lacrosse", "kind": "match", "enabled": true },
+    { "id": "lax-bu19", "name": "Lacrosse: Men's U19", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/bu19.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-bu16", "name": "Lacrosse: Boys U16", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/bu16.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-bu14", "name": "Lacrosse: Boys U14", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/bu14.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-bu12", "name": "Lacrosse: Boys U12", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/bu12.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-bu10", "name": "Lacrosse: Boys U10", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/bu10.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-bu8", "name": "Lacrosse: Boys U8", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/bu8.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-gu18", "name": "Lacrosse: Girls U18", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/gu18.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-gu15", "name": "Lacrosse: Girls U15", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/gu15.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-gu13", "name": "Lacrosse: Girls U13", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/gu13.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-gu11", "name": "Lacrosse: Girls U11", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/gu11.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+    { "id": "lax-gu9", "name": "Lacrosse: Girls U9", "url": "https://mellor-connect-lacrosse.vercel.app/calendar/gu9.ics", "sport": "lacrosse", "kind": "match", "junior": true, "enabled": true },
+
+    { "id": "club", "name": "Club calendar", "url": "", "enabled": false,
+      "_how": "The club's own shared Google Calendar: Settings → Integrate calendar → Public address in iCal format. Volunteers add anything here: clubhouse events, socials, cricket, tennis and badminton until those have feeds. Start a title with [Cricket], [Tennis], [Badminton], [Lacrosse] or [Junior] to file it." },
+
+    { "id": "bookings", "name": "Clubhouse bookings", "url": "", "enabled": false, "sport": "club", "kind": "booking", "place": "home",
+      "redact": "Function room booked", "where": "Clubhouse function room",
+      "_how": "The booking system's calendar feed (Hallmaster can publish one). Titles are always replaced, so no hirer's name appears." }
+  ]
+}
