@@ -1,0 +1,57 @@
+{
+  "_about": "Everything the site says that changes from time to time. Edit here, not in the pages. Leave a url empty to hide that link.",
+  "club": {
+    "name": "Mellor Sports Club",
+    "address": "215 Longhurst Lane, Mellor, Stockport SK6 5PN",
+    "email": "mellorsportsclub@hotmail.com",
+    "phone": "07541 800108",
+    "facebook": "https://www.facebook.com/MellorSportsClub"
+  },
+  "sections": [
+    {
+      "id": "lacrosse",
+      "name": "Lacrosse",
+      "since": "1925",
+      "line": "Fifteen teams from under-8s to the men's first team, in the top flight of English lacrosse.",
+      "url": "https://www.mellorlacrosse.com/",
+      "cta": "Mellor Lacrosse"
+    },
+    {
+      "id": "cricket",
+      "name": "Cricket",
+      "since": "c.1909",
+      "line": "A Saturday senior side and junior cricket from under-9s to under-15s, through the summer.",
+      "url": "https://mellor.play-cricket.com/",
+      "cta": "Mellor Cricket on Play-Cricket"
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis",
+      "since": "",
+      "line": "Four all-weather courts, two floodlit until 10pm. Join, pay and book courts online.",
+      "url": "https://clubspark.lta.org.uk/mellorltc",
+      "cta": "Mellor Tennis on ClubSpark"
+    },
+    {
+      "id": "badminton",
+      "name": "Badminton",
+      "since": "1950s",
+      "line": "Club nights on the sprung floor in the hall, junior coaching, and teams in two local leagues.",
+      "url": "",
+      "cta": "Mellor Badminton"
+    }
+  ],
+  "consultation": {
+    "url": "https://mellor2035.vercel.app/",
+    "closes": "2026-12-14",
+    "closesText": "Monday 14 December"
+  },
+  "booking": {
+    "_about": "When the club has a booking account (for example Hallmaster), paste its embed address into embedUrl and its public booking page into bookUrl. Until then the page shows availability from the calendar and an enquiry link.",
+    "provider": "",
+    "embedUrl": "",
+    "bookUrl": "",
+    "enquiryEmail": "mellorsportsclub@hotmail.com",
+    "courtsUrl": "https://clubspark.lta.org.uk/mellorltc/Booking"
+  }
+}
