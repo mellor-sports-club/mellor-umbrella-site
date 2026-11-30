@@ -2,7 +2,7 @@
 
 1. **Branch.** Never work on `main`; it's protected. Create a branch named for the change, e.g. `badminton-session-times`.
 2. **Change and check.** Open the pages locally (see README). If you touched `assets/calendar-core.js` or `functions/`, run `npm test`.
-3. **Pull request.** Say what changed and why. Another person must approve before it can merge. Merging to `main` publishes the site, so a merge is a release.
+3. **Pull request.** Say what changed and why, and check the preview. You can merge your own pull request; ask for a second pair of eyes on anything big or anything the club would notice. Merging to `main` publishes the site, so a merge is a release.
 
 ## Ground rules
 
