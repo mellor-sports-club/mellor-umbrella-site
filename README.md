@@ -12,6 +12,8 @@ The club's front door: one place linking the four sports, one calendar of everyt
 | `whats-on.html` | The club calendar: filter by sport, type, at Mellor or away, juniors, and search; list or month view. Filters are kept in the address, so `whats-on.html?sport=tennis` is the tennis calendar |
 | `clubhouse.html` | Facilities and booking. Shows an online booking calendar once the club has a booking account; until then, when the clubhouse is busy and an enquiry link |
 | `mellor-2035.html` | The consultation and the strategy steps that follow it |
+| `lacrosse.html`, `cricket.html`, `tennis.html`, `badminton.html` | A page for each sport in the club's own look: who plays, when, how to join, and that sport's upcoming dates. Buttons hand off to each section's own system (ClubSpark, Play-Cricket, the lacrosse site) only to join, renew or book |
+| `embed/whats-on.html` | A small What's On panel other sites can embed (see below) |
 
 No logins, no forms that store anything, no cookies, no tracking. Nothing here holds personal data, and nothing should.
 
@@ -32,6 +34,17 @@ Feeds today:
 - **Club calendar:** switched off until the club creates a shared Google Calendar. Then paste its public iCal address into `data/sources.json` and set `"enabled": true`. Volunteers add events there; start a title with `[Cricket]`, `[Tennis]`, `[Badminton]`, `[Lacrosse]` or `[Junior]` to file it under that sport.
 - **Clubhouse bookings:** switched off until the booking system is set up. Every title from this feed is replaced with "Function room booked", so no hirer's name is ever shown.
 - **Cricket:** not yet. Play-Cricket's API needs a club officer to sign an agreement with the ECB for a key. Until then, cricket goes in the club calendar.
+
+## Showing What's On on a section's site
+
+Any section's website can show the club calendar with one line. Change `sport=` to the section (`lacrosse`, `cricket`, `tennis`, `badminton`), or leave it out to show everything at the club:
+
+```html
+<iframe src="https://SITE-ADDRESS/embed/whats-on.html?sport=tennis&limit=6"
+        title="What's on at Mellor Sports Club" style="width:100%;height:520px;border:0"></iframe>
+```
+
+Replace `SITE-ADDRESS` with the club site's address once it is live. Links in the panel open the club site. Where a platform doesn't allow embedded content, link to `https://SITE-ADDRESS/whats-on.html?sport=tennis` instead.
 
 ## Turning on online booking
 

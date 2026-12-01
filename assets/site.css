@@ -196,3 +196,16 @@ p { margin: 0 0 1em; }
 
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .top, .foot, .filters, .draft { display: none; } }
+
+/* sport pages */
+.sport-hero { border-bottom: 6px solid var(--c, var(--club)); }
+.sport-hero.c-lacrosse { --c: #D0465C; } .sport-hero.c-cricket { --c: #4FA866; }
+.sport-hero.c-tennis { --c: #E2B93B; } .sport-hero.c-badminton { --c: #9B7FD1; }
+.action { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: var(--ink); border-left: 5px solid var(--rule); }
+.action .go { font-weight: 600; font-size: 18px; color: var(--navy); }
+.action:hover { border-left-color: var(--red); color: var(--ink); }
+.action.primary { border-left-color: var(--red); }
+.also { list-style: none; padding: 0; margin: 18px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.also a { display: inline-flex; align-items: center; min-height: 46px; padding: 0 16px; border: 1.5px solid var(--rule); border-radius: 999px; text-decoration: none; background: #fff; }
+.also a:hover { border-color: var(--navy); }
+.also .tag { font-size: 13px; }

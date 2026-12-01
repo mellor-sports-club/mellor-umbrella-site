@@ -102,8 +102,6 @@ config().then((c) => {
   document.querySelectorAll('[data-club-email]').forEach((a) => { a.href = 'mailto:' + c.club.email; a.textContent = c.club.email; });
   document.querySelectorAll('[data-club-phone]').forEach((a) => { a.href = 'tel:' + c.club.phone.replace(/\s/g, ''); a.textContent = c.club.phone; });
   document.querySelectorAll('[data-section-links]').forEach((ul) => {
-    ul.innerHTML = c.sections.map((s) => safeUrl(s.url)
-      ? `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.name)}</a></li>`
-      : `<li><a href="/whats-on.html?sport=${esc(s.id)}">${esc(s.name)}</a></li>`).join('');
+    ul.innerHTML = c.sections.map((s) => `<li><a href="/${esc(s.id)}.html">${esc(s.name)}</a></li>`).join('');
   });
 }).catch(() => {});

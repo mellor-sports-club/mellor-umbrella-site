@@ -42,10 +42,10 @@
     <div class="grid four" id="sport-cards">
       <noscript>
         <ul>
-          <li><a href="https://www.mellorlacrosse.com/">Lacrosse</a></li>
-          <li><a href="https://mellor.play-cricket.com/">Cricket</a></li>
-          <li><a href="https://clubspark.lta.org.uk/mellorltc">Tennis</a></li>
-          <li><a href="/whats-on.html?sport=badminton">Badminton</a></li>
+          <li><a href="/lacrosse.html">Lacrosse</a></li>
+          <li><a href="/cricket.html">Cricket</a></li>
+          <li><a href="/tennis.html">Tennis</a></li>
+          <li><a href="/badminton.html">Badminton</a></li>
         </ul>
       </noscript>
     </div>
@@ -96,8 +96,8 @@
       <div>
         <h3>Our sports</h3>
         <ul data-section-links>
-          <li><a href="/whats-on.html?sport=lacrosse">Lacrosse</a></li><li><a href="/whats-on.html?sport=cricket">Cricket</a></li>
-          <li><a href="/whats-on.html?sport=tennis">Tennis</a></li><li><a href="/whats-on.html?sport=badminton">Badminton</a></li>
+          <li><a href="/lacrosse.html">Lacrosse</a></li><li><a href="/cricket.html">Cricket</a></li>
+          <li><a href="/tennis.html">Tennis</a></li><li><a href="/badminton.html">Badminton</a></li>
         </ul>
       </div>
       <div>
@@ -124,8 +124,8 @@ config().then((c) => {
       <h3>${esc(s.name)}</h3>
       <p>${esc(s.line)}</p>
       <div class="links">
-        ${safeUrl(s.url) ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cta)} &rarr;</a>` : ''}
-        <a href="/whats-on.html?sport=${esc(s.id)}">${esc(s.name)} on the club calendar</a>
+        <a href="/${esc(s.id)}.html">${esc(s.name)} at Mellor &rarr;</a>
+        ${safeUrl(s.url) ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cta)}</a>` : ''}
       </div>
     </article>`).join('');
 });
