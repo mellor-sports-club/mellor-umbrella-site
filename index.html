@@ -156,6 +156,7 @@ config().then((c) => {
       <div class="since">${s.since ? 'Since ' + esc(s.since) : '&nbsp;'}</div>
       <h3>${esc(s.name)}</h3>
       <p>${esc(s.line)}</p>
+      ${s.notice ? `<p class="card-notice">${esc(s.notice)}</p>` : ''}
       <div class="links">
         <a href="/${esc(s.id)}.html">${esc(s.name)} at Mellor &rarr;</a>
         ${safeUrl(s.url) ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cta)}</a>` : ''}
