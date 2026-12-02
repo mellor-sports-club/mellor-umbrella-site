@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="s-cricket">
 <a class="skip" href="#main">Skip to content</a>
 <div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
 <header class="top">
@@ -24,7 +24,7 @@
   <div class="wrap">
     <div class="sport-head">
       <img class="sport-logo" src="/assets/logos/cricket.png" alt="Cricket section badge" width="96" height="96">
-      <div><p class="eyebrow" style="color:var(--red-on-navy)">Playing since around 1909</p>
+      <div><p class="eyebrow">Playing since around 1909</p>
       <h1>Cricket at Mellor</h1></div>
     </div>
     <p class="lede" style="color:#DCE4F0">Summer cricket on the square at Longhurst Lane: a Saturday senior side and a busy junior section.</p>
@@ -110,10 +110,13 @@
   </div>
 </footer>
 <script type="module">
-import { loadCalendar, timetableHTML, $ } from '/assets/site.js';
+import { loadCalendar, timetableHTML, esc, safeUrl, $ } from '/assets/site.js';
 import { monthAhead } from '/assets/month-ahead.js';
+
 loadCalendar(40).then(({ events }) => {
-  monthAhead($('#soon'), events, { sports: ['cricket'], limit: 5 });
+  const oneOffs = events.filter((e) => e.sport === 'cricket' && !e.regular);
+  if (oneOffs.length) monthAhead($('#soon'), events, { sports: ['cricket'], limit: 5 });
+  else $('#soon').innerHTML = '<p>No cricket matches or events in the next four weeks. The regular sessions are below.</p>';
   $('#week').innerHTML = timetableHTML(events, ['cricket']);
 });
 </script>

@@ -1,0 +1,70 @@
+{
+  "_about": "The tennis page's details. ClubSpark (the LTA's system) handles every booking and payment: this file only says what to show and where to send people. Leave a value as null until the tennis section confirms it; the page then shows a plain link to ClubSpark instead. Prices are copied by hand from ClubSpark, so update pricesChecked whenever you change them.",
+  "clubspark": {
+    "home": "https://clubspark.lta.org.uk/mellorltc",
+    "booking": "https://clubspark.lta.org.uk/mellorltc/Booking",
+    "membership": "https://clubspark.lta.org.uk/mellorltc/Membership/Join",
+    "coaching": "https://clubspark.lta.org.uk/mabtenniscoaching"
+  },
+  "memberships": [
+    {
+      "name": "Adult",
+      "season": "Winter 2026",
+      "dates": "28 Aug 2026 to 31 Mar 2027",
+      "who": "One adult, courts all day, every day",
+      "full": 90,
+      "monthly": 15.5,
+      "join": "https://clubspark.lta.org.uk/mellorltc/Membership/JoinAdult?id=82c3fcd3-f293-40d0-8bd1-8f356d1a466d"
+    },
+    {
+      "name": "Joint, two adults",
+      "season": "Winter 2026",
+      "dates": "28 Aug 2026 to 31 Mar 2027",
+      "who": "Two adults at the same address",
+      "full": 145,
+      "monthly": 24.5,
+      "join": "https://clubspark.lta.org.uk/mellorltc/Membership/JoinGroup?id=ee8ea9c2-de4b-472c-9438-50671ddae8a4"
+    },
+    {
+      "name": "Family or household",
+      "season": "Winter 2026",
+      "dates": "28 Aug 2026 to 31 Mar 2027",
+      "who": "Everyone at one address, including students away in term time",
+      "full": 150,
+      "monthly": 25.5,
+      "join": "https://clubspark.lta.org.uk/mellorltc/Membership/JoinGroup?id=a767db26-cb6a-4d1c-8c24-eeddf04c6d96"
+    },
+    {
+      "name": "Adult under 25",
+      "season": "2026–27",
+      "dates": "1 Apr 2026 to 31 Mar 2027",
+      "who": "Under 25 on 1 April 2026",
+      "full": 80,
+      "monthly": 14,
+      "join": "https://clubspark.lta.org.uk/mellorltc/Membership/JoinAdult?id=f95bdf22-247e-4d17-95a4-1e02075f4bd0"
+    },
+    {
+      "name": "Student",
+      "season": "2026–27",
+      "dates": "1 Apr 2026 to 31 Mar 2027",
+      "who": "In full-time education on 1 April 2026",
+      "full": 50,
+      "monthly": 8.5,
+      "join": "https://clubspark.lta.org.uk/mellorltc/Membership/JoinAdult?id=ace85c90-a8fd-4a6f-80fa-13cbfb83afad"
+    },
+    {
+      "name": "Junior",
+      "season": "2026–27",
+      "dates": "1 Apr 2026 to 31 Mar 2027",
+      "who": "Under 18 on 1 April 2026",
+      "full": 20,
+      "monthly": 3.5,
+      "join": "https://clubspark.lta.org.uk/mellorltc/Membership/JoinJunior?id=5141718a-d260-4c99-b573-4c51df290d00"
+    }
+  ],
+  "pricesChecked": "2026-12-02",
+  "welfareOfficer": null,
+  "safeguardingUrl": null,
+  "bookingWidget": "Not set up yet. When the tennis section creates ClubSpark's booking widget (Booking > Settings > Create widgets), the widget code is added to tennis.html by hand and the site's content security policy is widened for ClubSpark's script.",
+  "monthlyNote": "Monthly means six monthly payments by Direct Debit (GoCardless). It is set up as a one-off and does not renew by itself."
+}
