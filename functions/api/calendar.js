@@ -1,8 +1,9 @@
 // GET /api/calendar — every activity at the club in one list, for the What's On page.
-// Merges the feeds in data/sources.json with the regular sessions in data/regular.json.
+// Merges the feeds in data/sources.json with the regular sessions in data/regular.json
+// and the socials and club events in data/events.json.
 // Each feed is kept for 15 minutes; if one is unreachable the rest still show, and the
 // response says which feed failed. Holds no personal data: it only reads public calendars.
-import { eventsFromICS, eventsFromRegular, sortEvents, londonParts, addDays } from '../../assets/calendar-core.js';
+import { eventsFromICS, eventsFromRegular, eventsFromList, sortEvents, londonParts, addDays } from '../../assets/calendar-core.js';
 
 const FEED_TTL = 15 * 60;          // seconds a feed is kept
 const TIMEOUT = 8000;              // ms to wait for one feed
@@ -38,9 +39,10 @@ export async function onRequestGet(context) {
   const from = addDays(today, -1);
   const to = addDays(today, days);
 
-  const [{ sources }, { sessions }] = await Promise.all([
+  const [{ sources }, { sessions }, listed] = await Promise.all([
     readJSON(env, request, '/data/sources.json'),
     readJSON(env, request, '/data/regular.json'),
+    readJSON(env, request, '/data/events.json').catch(() => ({ events: [] })),
   ]);
 
   const live = (sources || []).filter((s) => s.enabled && s.url);
@@ -54,11 +56,12 @@ export async function onRequestGet(context) {
   }));
 
   const regular = eventsFromRegular(sessions, from, to);
-  const events = sortEvents([...results.flatMap((r) => r.ev), ...regular]);
+  const socials = eventsFromList(listed.events, from, to);
+  const events = sortEvents([...results.flatMap((r) => r.ev), ...regular, ...socials]);
 
   return new Response(JSON.stringify({
     generated: new Date().toISOString(), from, to,
-    sources: [...results.map((r) => r.status), { id: 'regular', name: 'Regular sessions', ok: true, count: regular.length }],
+    sources: [...results.map((r) => r.status), { id: 'regular', name: 'Regular sessions', ok: true, count: regular.length }, { id: 'events', name: 'Club events', ok: true, count: socials.length }],
     events,
   }), {
     headers: {

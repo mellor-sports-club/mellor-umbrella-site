@@ -4,6 +4,7 @@
 // Every event comes out in one shape:
 //   { id, title, date: 'YYYY-MM-DD', start: 'HH:MM'|null, end: 'HH:MM'|null,
 //     sport, kind, place, junior, where, note, url, source }
+// Socials and club events from data/events.json also carry price and example.
 // Times are wall-clock times at the club (Europe/London). An event with start === null is all day.
 
 export const SPORTS = {
@@ -198,6 +199,20 @@ export function eventsFromICS(text, source, from, to) {
   }
   return out;
 }
+
+// socials and club events the committee lists in data/events.json (quiz nights, parties, live music...)
+export function eventsFromList(list, from, to) {
+  return (list || []).filter((e) => e && e.title && e.date && e.date >= from && e.date <= to).map((e) => ({
+    id: `events:${e.id || e.title}:${e.date}`,
+    title: e.title, date: e.date, start: e.start || null, end: e.end || null,
+    sport: e.sport || 'club', kind: 'event', place: 'home', junior: !!e.junior,
+    where: e.where || '', note: e.blurb || '', url: e.tickets || e.url || '',
+    when: e.when || '', price: e.price || '', example: !!e.example,
+    regular: false, source: 'events',
+  }));
+}
+// a social or club event, as opposed to a match or a training session
+export const isSocial = (ev) => !ev.regular && ev.kind === 'event';
 
 // the club's regular weekly sessions (data/regular.json)
 export function eventsFromRegular(list, from, to) {

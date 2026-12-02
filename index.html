@@ -15,14 +15,15 @@
   <div class="wrap">
     <a class="brand" href="/"><img src="/assets/logos/club-header.jpg" width="112" height="58" alt="Mellor Sports Club, home"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/events.html">Events</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
   </div>
 </header>
 <main id="main">
 
 <section class="hero on-navy">
   <svg class="ground" viewBox="0 0 560 260" aria-hidden="true"><path d="M0 200 Q140 150 280 170 T560 140 V260 H0Z" fill="#0A2B5E"/><rect x="250" y="112" width="190" height="62" fill="#123A73"/><rect x="236" y="100" width="218" height="14" fill="#1B4A88"/><rect x="270" y="128" width="30" height="22" fill="#2B5672"/><rect x="316" y="128" width="30" height="22" fill="#2B5672"/><rect x="362" y="128" width="30" height="22" fill="#2B5672"/><circle cx="500" cy="118" r="34" fill="#0E3166"/><rect x="497" y="140" width="6" height="40" fill="#0E3166"/></svg>
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div class="hero-main">
     <p class="eyebrow" style="color:var(--red-on-navy)">Longhurst Lane, Mellor</p>
     <h1>Four sports.<br>One ground.<br><span class="accent">Everybody welcome.</span></h1>
     <p class="lede" style="color:#DCE4F0">Lacrosse, cricket, tennis and badminton at the top of the village, with a clubhouse, a bar and a room for a hundred. You don&rsquo;t have to play anything to belong here.</p>
@@ -30,6 +31,12 @@
       <a class="btn" href="/whats-on.html">See what&rsquo;s on</a>
       <a class="btn ghost" href="#sports">Find your sport</a>
     </div>
+    </div>
+    <aside class="coming" id="coming" aria-labelledby="coming-h" hidden>
+      <div class="coming-head"><h2 id="coming-h">Coming up at the club</h2><a href="/events.html">All events &rarr;</a></div>
+      <div id="coming-list"></div>
+      <p class="coming-note small" id="coming-note" hidden>Examples to show how this works. The committee will add the real events.</p>
+    </aside>
   </div>
 </section>
 
@@ -148,6 +155,7 @@
         <h3>The club</h3>
         <ul>
           <li><a href="/whats-on.html">What&rsquo;s on</a></li>
+          <li><a href="/events.html">Events and socials</a></li>
           <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
           <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
           <li><a href="/mellor-100-club.html">Mellor 100 Club</a></li>
@@ -160,7 +168,8 @@
   </div>
 </footer>
 <script type="module">
-import { config, loadCalendar, esc, safeUrl, timetableHTML, daysLeft, $ } from '/assets/site.js';
+import { config, loadCalendar, esc, safeUrl, timetableHTML, daysLeft, socialHTML, $ } from '/assets/site.js';
+import { isSocial, londonParts } from '/assets/calendar-core.js';
 import { monthAhead } from '/assets/month-ahead.js';
 
 config().then((c) => {
@@ -191,7 +200,17 @@ fetch('/data/projects.json').then((r) => r.json()).then((d) => {
     + (d.examples ? '<p class="small" style="color:#B9C6DA;grid-column:1/-1">Examples to show how this works. The committee will set the real list.</p>' : '');
 }).catch(() => {});
 
-loadCalendar(40).then(({ events }) => { monthAhead($('#ahead'), events, { limit: 4 }); $('#week').innerHTML = timetableHTML(events); });
+loadCalendar(120).then(({ events }) => {
+  monthAhead($('#ahead'), events, { limit: 4 });
+  $('#week').innerHTML = timetableHTML(events);
+  const today = londonParts().date;
+  const next = events.filter((e) => isSocial(e) && e.date >= today).slice(0, 3);
+  if (next.length) {
+    $('#coming-list').innerHTML = next.map((e) => socialHTML(e, { href: '/events.html#' + e.id.replace(/[^\w-]/g, '-') })).join('');
+    $('#coming-note').hidden = !next.some((e) => e.example);
+    $('#coming').hidden = false;
+  }
+});
 </script>
 </body>
 </html>

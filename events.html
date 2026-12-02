@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events and socials | Mellor Sports Club</title>
+<meta name="description" content="Quiz nights, parties, live music and club evenings at Mellor Sports Club on Longhurst Lane. Everyone welcome, members or not.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/assets/logos/club-header.jpg" width="112" height="58" alt="Mellor Sports Club, home"></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/events.html" aria-current="page">Events</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero on-navy">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--red-on-navy)">Events and socials</p>
+    <h1>Quiz nights, parties<br><span class="accent">and a good night out.</span></h1>
+    <p class="lede" style="color:#DCE4F0">What&rsquo;s coming up in the clubhouse. You don&rsquo;t need to play a sport, or be a member, to come along.</p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="ev-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Coming up</p><h2 id="ev-h">What&rsquo;s on in the clubhouse</h2></div>
+      <a href="/whats-on.html?kind=event">See them on the club calendar &rarr;</a>
+    </div>
+    <p class="pill warn" id="ev-examples" hidden style="margin-bottom:18px;padding:8px 12px;font-size:14px">These are examples to show how this page works. The committee will add the real events.</p>
+    <div id="ev-list"><p class="small">Loading events&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band wash" aria-labelledby="run-h">
+  <div class="wrap grid two">
+    <div class="card">
+      <p class="eyebrow">Running something?</p>
+      <h2 id="run-h" style="font-size:26px">Put on your own event</h2>
+      <p>Birthdays, fundraisers, a band night or a class: the function room holds a hundred, with the bar and kitchen alongside.</p>
+      <a class="btn ghost" href="/clubhouse.html#book">Hire the function room</a>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Got an idea?</p>
+      <h2 style="font-size:26px">Suggest a club night</h2>
+      <p>If there&rsquo;s an evening you&rsquo;d like the club to run, or you&rsquo;d help organise one, tell us.</p>
+      <a class="btn ghost" data-club-email href="mailto:mellorsportsclub@hotmail.com?subject=An%20idea%20for%20a%20club%20event">Email the club</a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="foot-logo" src="/assets/logos/club.jpg" width="200" height="125" alt="Mellor Sports Club: supporting community sport" loading="lazy">
+        <p>215 Longhurst Lane, Mellor, Stockport SK6 5PN</p>
+        <p><a data-club-email href="mailto:mellorsportsclub@hotmail.com">mellorsportsclub@hotmail.com</a><br><a data-club-phone href="tel:07541800108">07541 800108</a></p>
+      </div>
+      <div>
+        <h3>Our sports</h3>
+        <ul data-section-links>
+          <li><a href="/lacrosse.html">Lacrosse</a></li><li><a href="/cricket.html">Cricket</a></li>
+          <li><a href="/tennis.html">Tennis</a></li><li><a href="/badminton.html">Badminton</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>The club</h3>
+        <ul>
+          <li><a href="/whats-on.html">What&rsquo;s on</a></li>
+          <li><a href="/events.html">Events and socials</a></li>
+          <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
+          <li><a href="/mellor-100-club.html">Mellor 100 Club</a></li>
+          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
+          <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results; badminton league matches from the Stockport &amp; District Badminton League.</p>
+  </div>
+</footer>
+<script type="module">
+import { loadCalendar, socialHTML, $ } from '/assets/site.js';
+import { isSocial, londonParts } from '/assets/calendar-core.js';
+
+const fmtMonth = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+loadCalendar(370).then(({ events }) => {
+  const today = londonParts().date;
+  const list = events.filter((e) => isSocial(e) && e.date >= today);
+  if (!list.length) {
+    $('#ev-list').innerHTML = '<p>Nothing is listed just now. Check back soon, or see the <a href="/whats-on.html">club calendar</a> for matches and sessions.</p>';
+    return;
+  }
+  let out = '', last = '';
+  for (const e of list) {
+    const m = e.date.slice(0, 7);
+    if (m !== last) { out += `${last ? '</div>' : ''}<h3 class="ev-month">${fmtMonth.format(new Date(m + '-15T12:00:00Z'))}</h3><div class="ev-grid">`; last = m; }
+    out += socialHTML(e, { full: true });
+  }
+  $('#ev-list').innerHTML = out + '</div>';
+  $('#ev-examples').hidden = !list.some((e) => e.example);
+  if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) { t.classList.add('target'); t.scrollIntoView({ block: 'center' }); } }
+});
+</script>
+</body>
+</html>

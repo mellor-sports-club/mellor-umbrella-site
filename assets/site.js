@@ -1,5 +1,5 @@
 // Shared by every page: menu, club details from data/config.json, and the calendar loader.
-import { eventsFromRegular, sortEvents, londonParts, addDays, SPORTS, PLACES, weeklyTimetable } from './calendar-core.js';
+import { eventsFromRegular, eventsFromList, sortEvents, londonParts, addDays, SPORTS, PLACES, weeklyTimetable } from './calendar-core.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -26,7 +26,9 @@ export async function loadCalendar(days = 120) {
   } catch (e) {
     const today = londonParts().date;
     const { sessions } = await fetch('/data/regular.json').then((r) => r.json());
-    const events = sortEvents(eventsFromRegular(sessions, addDays(today, -1), addDays(today, days)));
+    const listed = await fetch('/data/events.json').then((r) => r.json()).catch(() => ({ events: [] }));
+    const from = addDays(today, -1), to = addDays(today, days);
+    const events = sortEvents([...eventsFromRegular(sessions, from, to), ...eventsFromList(listed.events, from, to)]);
     return { live: false, error: String(e.message || e), events, sources: [] };
   }
 }
@@ -75,6 +77,8 @@ export function eventHTML(ev) {
         <span class="tag c-${esc(ev.sport)}">${esc(SPORTS[ev.sport] || 'Club')}</span>
         ${ev.place === 'away' ? `<span class="pill">${PLACES.away}</span>` : (where.home && !ev.regular ? `<span class="pill home">${PLACES.home}</span>` : '')}
         ${ev.junior ? '<span class="pill">Juniors</span>' : ''}
+        ${ev.price ? `<span class="pill">${esc(ev.price)}</span>` : ''}
+        ${ev.example ? '<span class="pill example">Example</span>' : ''}
         ${where.text ? `<span>${esc(where.text)}</span>` : ''}
       </div>
       ${note ? `<div class="note">${esc(note)}</div>` : ''}
@@ -134,4 +138,24 @@ export function timetableHTML(events, sports = []) {
           <span class="tt-what">${esc(e.title)}</span>
           <span class="tag c-${esc(e.sport)}">${esc(SPORTS[e.sport] || 'Club')}</span></li>`).join('')}</ul>` : '<p class="small">Nothing regular</p>'}
     </div>`).join('')}</div>`;
+}
+
+// ── socials and club events (the Events page and the home page's "Coming up" panel)
+const fmtMon = new Intl.DateTimeFormat('en-GB', { month: 'short', timeZone: 'UTC' });
+const fmtWd = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' });
+export function socialHTML(ev, { full = false, href = '' } = {}) {
+  const d = asUTC(ev.date);
+  const time = ev.start ? clock(ev.start) + (ev.end ? '&ndash;' + clock(ev.end) : '') : esc(ev.when || '');
+  const link = safeUrl(ev.url);
+  const tag = href ? 'a' : 'article';
+  return `<${tag} class="social${full ? ' full' : ''}"${href ? ` href="${esc(href)}"` : ` id="${esc(ev.id.replace(/[^\w-]/g, '-'))}"`}>
+    <div class="cal-leaf" aria-hidden="true"><span>${esc(fmtWd.format(d))}</span><strong>${d.getUTCDate()}</strong><span>${esc(fmtMon.format(d))}</span></div>
+    <div class="social-body">
+      <h3>${link && full ? `<a href="${esc(link)}" rel="noopener">${esc(ev.title)}</a>` : esc(ev.title)}</h3>
+      <p class="social-meta"><span class="sr-only">${esc(longDay(ev.date))}, </span>${time}${ev.price ? ' &middot; ' + esc(ev.price) : ''}${ev.sport && ev.sport !== 'club' ? ` &middot; <span class="tag c-${esc(ev.sport)}">${esc(SPORTS[ev.sport] || '')}</span>` : ''}${ev.example ? ' <span class="pill example">Example</span>' : ''}</p>
+      ${full && ev.note ? `<p class="social-blurb">${esc(ev.note)}</p>` : ''}
+      ${full && ev.where && !tidyWhere(ev).home ? `<p class="small">${esc(ev.where)}</p>` : ''}
+      ${full && link ? `<a class="btn small-btn" href="${esc(link)}" rel="noopener">Tickets and details</a>` : ''}
+    </div>
+  </${tag}>`;
 }

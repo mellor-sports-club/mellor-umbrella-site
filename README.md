@@ -87,3 +87,7 @@ See `CONTRIBUTING.md` for how to make a change.
 | Cricket | Play-Cricket | Not connected: no calendar link; the fixtures API needs an ECB key requested by a club officer. No fixtures until April |
 | Tennis | ClubSpark; socials on Ticket Tailor | Not connected: neither publishes a calendar link. Ticket Tailor lists no events at present |
 | Club | The club's own Google Calendar | Waiting for the committee to set one up |
+
+## Events and socials
+
+`data/events.json` lists the club's socials (quiz nights, parties, live music). They show on the Events page, in the "Coming up at the club" panel beside the home page headline (the next three), and on the club calendar under "Social & events". Events put in the club's shared Google Calendar appear the same way. The entries there now are examples, marked as such on the page; replace them with real ones.

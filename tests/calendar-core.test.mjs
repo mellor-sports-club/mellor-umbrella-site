@@ -1,7 +1,7 @@
 // node --test tests/   (Node 20+, no packages needed)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseICS, eventsFromICS, eventsFromRegular, sortEvents, matches } from '../assets/calendar-core.js';
+import { parseICS, eventsFromICS, eventsFromRegular, eventsFromList, isSocial, sortEvents, matches } from '../assets/calendar-core.js';
 
 const ics = (...events) => ['BEGIN:VCALENDAR', 'VERSION:2.0', ...events.flat(), 'END:VCALENDAR'].join('\r\n');
 const ev = (lines) => ['BEGIN:VEVENT', ...lines, 'END:VEVENT'];
@@ -127,4 +127,18 @@ test('a whole-league feed keeps only Mellor matches, labels the time and tidies 
   assert.equal(evs[1].where, 'Disley Amalgamated Sports Club, Disley SK12 2DD');
   assert.equal(evs[1].note, 'Stockport league');
   assert.equal(evs[1].url, 'https://example.org/results');
+});
+
+test('club events from data/events.json are socials, in range only, with price and example flag', () => {
+  const list = [
+    { id: 'quiz', title: 'Quiz night', date: '2026-12-11', start: '19:30', blurb: 'Teams of six.', price: '£2', tickets: 'https://example.org/t', example: true },
+    { id: 'old', title: 'Old party', date: '2026-11-01' },
+    { title: 'No date' },
+  ];
+  const evs = eventsFromList(list, '2026-12-01', '2026-12-31');
+  assert.equal(evs.length, 1);
+  assert.deepEqual([evs[0].sport, evs[0].kind, evs[0].price, evs[0].example, evs[0].url, evs[0].note], ['club', 'event', '£2', true, 'https://example.org/t', 'Teams of six.']);
+  assert.ok(isSocial(evs[0]));
+  assert.ok(!isSocial({ kind: 'match', regular: false }));
+  assert.ok(!isSocial({ kind: 'event', regular: true }));
 });
