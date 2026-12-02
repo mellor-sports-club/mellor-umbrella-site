@@ -12,6 +12,8 @@ The club's front door: one place linking the four sports, one calendar of everyt
 | `whats-on.html` | The club calendar: filter by sport, type, at Mellor or away, juniors, and search; list or month view. Filters are kept in the address, so `whats-on.html?sport=tennis` is the tennis calendar |
 | `clubhouse.html` | Facilities and booking. Shows an online booking calendar once the club has a booking account; until then, when the clubhouse is busy and an enquiry link |
 | `mellor-2035.html` | The consultation and the strategy steps that follow it |
+| `lacrosse.html`, `cricket.html`, `tennis.html`, `badminton.html` | A page for each sport in the club's own look: who plays, when, how to join, and that sport's upcoming dates. Buttons hand off to each section's own system (ClubSpark, Play-Cricket, the lacrosse site) only to join, renew or book |
+| `embed/whats-on.html` | A small What's On panel other sites can embed (see below) |
 
 No logins, no forms that store anything, no cookies, no tracking. Nothing here holds personal data, and nothing should.
 
@@ -27,11 +29,30 @@ Most changes are a small edit to one file in `data/`. No coding needed.
 
 `functions/api/calendar.js` runs on Cloudflare. It reads every feed in `data/sources.json`, adds the regular sessions, and returns one list. Each feed is kept for 15 minutes. If a feed is down, the rest still show, and the page says which one is missing.
 
-Feeds today:
-- **Lacrosse:** 13 team feeds from the lacrosse site, built from England Lacrosse Fixtures & Results.
-- **Club calendar:** switched off until the club creates a shared Google Calendar. Then paste its public iCal address into `data/sources.json` and set `"enabled": true`. Volunteers add events there; start a title with `[Cricket]`, `[Tennis]`, `[Badminton]`, `[Lacrosse]` or `[Junior]` to file it under that sport.
-- **Clubhouse bookings:** switched off until the booking system is set up. Every title from this feed is replaced with "Function room booked", so no hirer's name is ever shown.
-- **Cricket:** not yet. Play-Cricket's API needs a club officer to sign an agreement with the ECB for a key. Until then, cricket goes in the club calendar.
+How each part of the club feeds the calendar:
+
+| Source | How it gets in | Status |
+|---|---|---|
+| **Lacrosse** | 13 team calendar feeds from the lacrosse site (England Lacrosse Fixtures & Results) | Live |
+| **Tennis** | A ClubSpark calendar link if ClubSpark offers one; otherwise the club calendar with `[Tennis]` | Waiting on the tennis section |
+| **Cricket** | Play-Cricket's fixtures API, which needs a club officer to sign the ECB's agreement for a key; until then the club calendar with `[Cricket]` | Waiting on the cricket section |
+| **Badminton** | A calendar link from the badminton section's own site; until then the club calendar with `[Badminton]` | Waiting on the badminton site |
+| **The club** | The club's shared Google Calendar, kept by committee members and volunteers: club events, socials, working parties, and anything a section can't publish | Waiting for the club to create it |
+| **Clubhouse bookings** | The booking system's calendar feed, with every title replaced by "Function room booked" so no hirer is named | Waiting for a booking system |
+| **Regular sessions** | `data/regular.json`, for sessions no feed covers yet | Live |
+
+**Weekly sessions and one-off events are shown separately.** Anything that repeats weekly (a club night, social tennis) appears once in the "Every week at Mellor" timetable. Everything else (matches, events, socials, bookings) appears in "The month ahead", so the things that change stand out. Tapping a day shows both.
+
+## Showing What's On on a section's site
+
+Any section's website can show the club calendar with one line. Change `sport=` to the section (`lacrosse`, `cricket`, `tennis`, `badminton`), or leave it out to show everything at the club:
+
+```html
+<iframe src="https://SITE-ADDRESS/embed/whats-on.html?sport=tennis&limit=6"
+        title="What's on at Mellor Sports Club" style="width:100%;height:520px;border:0"></iframe>
+```
+
+Replace `SITE-ADDRESS` with the club site's address once it is live. Links in the panel open the club site. Where a platform doesn't allow embedded content, link to `https://SITE-ADDRESS/whats-on.html?sport=tennis` instead.
 
 ## Turning on online booking
 
@@ -51,3 +72,22 @@ npm test                     # calendar tests (Node 20+, no packages needed)
 Cloudflare Pages, from this repository's `main` branch. No build step: the output directory is the repository root. Fonts are Barlow and Barlow Condensed (SIL Open Font License, `assets/fonts/OFL.txt`), served from the site itself.
 
 See `CONTRIBUTING.md` for how to make a change.
+
+## Logos
+
+`assets/logos/` holds the club and section logos, copied from the club's own websites (mellorsportsclub.com, December 2026), trimmed and resized. Each section can replace its file with a better original at any time; keep the same file name.
+
+## Where the calendar comes from (December 2026)
+
+| Section | Source | Status |
+| --- | --- | --- |
+| Lacrosse | Team calendars on the Mellor Lacrosse website (from England Lacrosse Fixtures & Results) | Connected |
+| Badminton | Stockport & District Badminton League calendar, filtered to Mellor A and B | Connected. Dates only, no start times. The address carries the season: update it each September |
+| Badminton | Tameside League | Not connected: its calendar link currently returns placeholder entries ("undefined vs undefined") |
+| Cricket | Play-Cricket | Not connected: no calendar link; the fixtures API needs an ECB key requested by a club officer. No fixtures until April |
+| Tennis | ClubSpark; socials on Ticket Tailor | Not connected: neither publishes a calendar link. Ticket Tailor lists no events at present |
+| Club | The club's own Google Calendar | Waiting for the committee to set one up |
+
+## Events and socials
+
+`data/events.json` lists the club's socials (quiz nights, parties, live music). They show on the Events page, in the "Coming up at the club" panel beside the home page headline (the next three), and on the club calendar under "Social & events". Events put in the club's shared Google Calendar appear the same way. The entries there now are examples, marked as such on the page; replace them with real ones.

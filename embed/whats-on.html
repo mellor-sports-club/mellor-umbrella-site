@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What&rsquo;s on at Mellor Sports Club</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  /* compact panel for other sites to embed: see README, "Showing What's On on a section's site" */
+  body { background: #fff; font-size: 15px; }
+  .panel { border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; }
+  .panel header { background: var(--navy); color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+  .panel header strong { font: 700 20px var(--head); }
+  .panel header a { color: #fff; font-size: 14px; }
+  .panel .agenda { padding: 4px 16px 8px; }
+  .panel .agenda .day { font-size: 16px; margin: 12px 0 4px; border-bottom-width: 1px; }
+  .panel .ev { grid-template-columns: 70px 1fr; padding: 8px 0; }
+  .panel .ev .note { display: none; }
+  .panel footer { padding: 10px 16px; background: var(--wash); font-size: 14px; }
+</style>
+</head>
+<body>
+<section class="panel" aria-label="What's on at Mellor Sports Club">
+  <header><strong>What&rsquo;s on at Mellor</strong><a id="all" href="/whats-on.html" target="_top">Full calendar &rarr;</a></header>
+  <ul class="agenda" id="list" aria-live="polite"><li class="small" style="padding:10px 0">Loading&hellip;</li></ul>
+  <footer><a href="/" target="_top">Mellor Sports Club</a>: lacrosse, cricket, tennis and badminton on one ground, and a clubhouse for the village.</footer>
+</section>
+<script type="module">
+import { loadCalendar, agendaHTML, $ } from '/assets/site.js';
+import { SPORTS, londonParts } from '/assets/calendar-core.js';
+const p = new URLSearchParams(location.search);
+const sports = (p.get('sport') || '').split(',').filter((s) => s in SPORTS);
+const limit = Math.min(Math.max(parseInt(p.get('limit') || '6', 10) || 6, 1), 20);
+if (sports.length) $('#all').href = '/whats-on.html?sport=' + sports.join(',');
+loadCalendar(60).then(({ events }) => {
+  const today = londonParts().date, now = londonParts().time;
+  const list = events.filter((e) => (!sports.length || sports.includes(e.sport)) && e.date >= today && !(e.date === today && e.start && e.start < now)).slice(0, limit);
+  $('#list').innerHTML = list.length ? agendaHTML(list) : '<li class="small" style="padding:10px 0">Nothing on the calendar just yet.</li>';
+  // links inside the panel open the full site, not inside the frame
+  document.querySelectorAll('#list a').forEach((a) => { a.target = '_top'; });
+});
+</script>
+</body>
+</html>

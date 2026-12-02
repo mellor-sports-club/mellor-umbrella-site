@@ -1,0 +1,18 @@
+{
+  "_about": "The Mellor 100 Club page reads this file. Leave a value null when it isn't confirmed: the page then leaves it out rather than guessing. 'taken' is how many numbers are currently paid up. 'winners' lists recent draws, newest first, with the winner's first name and initial only, and only with their permission. 'minAge' is the club's rule: the legal minimum for society lotteries is currently 16, and the government intends to raise it to 18, so 18 is recommended. Set fundsConfirmed to true only once the committee has agreed what the money goes to. Don't claim Gift Aid on 100 Club money: HMRC treats a ticket as a payment for a chance to win, not a gift.",
+  "name": "Mellor 100 Club",
+  "price": 1,
+  "per": "month",
+  "prize": 50,
+  "numbers": 100,
+  "taken": null,
+  "drawDay": null,
+  "nextDraw": null,
+  "minAge": 18,
+  "registration": { "council": "Stockport Council", "number": null },
+  "promoter": null,
+  "fundsGoTo": "kitchen",
+  "fundsConfirmed": false,
+  "join": { "email": "mellorsportsclub@hotmail.com", "standingOrder": false, "onlineUrl": "" },
+  "winners": []
+}

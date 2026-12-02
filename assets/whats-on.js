@@ -1,10 +1,11 @@
 // The What's On page: filters, list and month views. Filter state lives in the address,
 // so a section can link straight to its own view, e.g. /whats-on.html?sport=tennis
 import { SPORTS, KINDS, matches, londonParts, addDays } from './calendar-core.js';
-import { $, esc, loadCalendar, agendaHTML, eventHTML, longDay } from './site.js';
+import { $, esc, loadCalendar, agendaHTML, eventHTML, longDay, timetableHTML } from './site.js';
+import { monthAhead } from './month-ahead.js';
 
 const PAGE = 60;
-const state = { sport: [], kind: [], place: '', junior: false, q: '', view: 'list', month: '', day: '', shown: PAGE };
+const state = { sport: [], kind: [], place: '', junior: false, q: '', view: 'ahead', month: '', day: '', shown: PAGE };
 let data = { events: [], sources: [], live: false };
 
 // ── address ↔ state
@@ -16,7 +17,7 @@ function readURL() {
   state.place = ['home', 'away'].includes(p.get('place')) ? p.get('place') : '';
   state.junior = p.get('junior') === '1';
   state.q = (p.get('q') || '').slice(0, 60);
-  state.view = p.get('view') === 'month' ? 'month' : 'list';
+  state.view = ['list', 'month', 'week'].includes(p.get('view')) ? p.get('view') : 'ahead';
   state.month = /^\d{4}-\d{2}$/.test(p.get('m') || '') ? p.get('m') : '';
 }
 function writeURL() {
@@ -26,6 +27,7 @@ function writeURL() {
   if (state.place) p.set('place', state.place);
   if (state.junior) p.set('junior', '1');
   if (state.q) p.set('q', state.q);
+  if (state.view === 'list' || state.view === 'week') p.set('view', state.view);
   if (state.view === 'month') { p.set('view', 'month'); if (state.month) p.set('m', state.month); }
   const qs = p.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
@@ -116,10 +118,12 @@ function renderStatus() {
       const bad = lax.filter((s) => !s.ok);
       bits.push(`Lacrosse fixtures from England Lacrosse Fixtures &amp; Results${bad.length ? ` (${bad.length} team${bad.length > 1 ? 's' : ''} not reachable just now)` : ''}.`);
     }
+    const bad = (data.sources || []).find((s) => s.id === 'bad-stockport');
+    if (bad && bad.ok) bits.push('Badminton league matches from the Stockport &amp; District Badminton League; it publishes dates but not start times.');
     for (const s of (data.sources || []).filter((s) => !s.id.startsWith('lax-') && s.id !== 'regular' && !s.ok)) bits.push(`${esc(s.name)} isn&rsquo;t reachable just now.`);
     if (data.generated) bits.push(`Updated ${new Date(data.generated).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })}.`);
   }
-  bits.push('Cricket fixtures, clubhouse events and bookings join the calendar as the club connects them. Where a session shows &ldquo;time to confirm&rdquo;, the section hasn&rsquo;t published a time yet.');
+  bits.push('Cricket fixtures (from April), tennis and clubhouse events, and bookings join the calendar as the club connects them. Where a session shows &ldquo;time to confirm&rdquo;, the section hasn&rsquo;t published a time yet.');
   $('#status').innerHTML = bits.join(' ');
 }
 
@@ -131,11 +135,21 @@ function render() {
   const n = activeCount();
   $('#f-active').textContent = n ? `(${n} on)` : '';
   const list = filtered();
-  $('#out').innerHTML = state.view === 'month' ? renderMonth(list) : renderList(list);
+  if (state.view === 'ahead') {
+    const today = londonParts().date;
+    $('#count').textContent = '';
+    monthAhead($('#out'), list, { chips: false });
+    const n = list.filter((e) => !e.regular && e.date >= today && e.date <= addDays(today, 28)).length;
+    $('#count').textContent = n === 1 ? '1 match or event in the next four weeks' : `${n} matches and events in the next four weeks`;
+  } else if (state.view === 'week') {
+    $('#out').innerHTML = timetableHTML(list);
+    $('#count').textContent = 'Regular weekly sessions';
+  } else $('#out').innerHTML = state.view === 'month' ? renderMonth(list) : renderList(list);
   renderStatus();
 }
 
 $('#out').addEventListener('click', (e) => {
+  if (e.target.closest('.ma')) return;   // the month-ahead calendar handles its own clicks
   const t = e.target.closest('button'); if (!t) return;
   if (t.hasAttribute('data-more')) { state.shown += PAGE; render(); }
   if (t.hasAttribute('data-clear')) $('#clear').click();

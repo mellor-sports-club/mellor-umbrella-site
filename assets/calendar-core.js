@@ -4,6 +4,7 @@
 // Every event comes out in one shape:
 //   { id, title, date: 'YYYY-MM-DD', start: 'HH:MM'|null, end: 'HH:MM'|null,
 //     sport, kind, place, junior, where, note, url, source }
+// Socials and club events from data/events.json also carry price and example.
 // Times are wall-clock times at the club (Europe/London). An event with start === null is all day.
 
 export const SPORTS = {
@@ -155,6 +156,9 @@ function stripTag(summary) {
   return m ? { tag: m[1].toLowerCase(), title: m[2] } : { tag: null, title: String(summary || '').trim() };
 }
 
+// map links and stray whitespace add nothing on the calendar
+const cleanWhere = (loc) => String(loc || '').replace(/\s*https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+
 export function eventsFromICS(text, source, from, to) {
   const all = parseICS(text);
   // edited single instances of a repeating event replace the date they were moved from
@@ -169,6 +173,7 @@ export function eventsFromICS(text, source, from, to) {
       const day = inst === e ? date : inst.start.date;
       if (day < from || day > to) continue;
       const { tag, title: tagged } = stripTag(inst.summary);
+      if (source.include && !new RegExp(source.include, 'i').test(tagged)) continue;   // e.g. a whole league's feed: keep Mellor's matches
       const tbc = !inst.start.time && /\s*[-–]\s*time (tbc|to be confirmed)\s*$/i.test(tagged);
       const raw = tbc ? tagged.replace(/\s*[-–]\s*time (tbc|to be confirmed)\s*$/i, '') : tagged;
       const cats = [...(inst.categories || []), ...(tag ? [tag] : [])];
@@ -183,16 +188,31 @@ export function eventsFromICS(text, source, from, to) {
         kind: guessKind(raw, source),
         place: source.place || guessPlace(raw, inst.location),
         junior: source.junior === true || isJunior(raw, cats),
-        where: source.redact ? (source.where || '') : (inst.location || source.where || ''),
-        note: source.redact ? '' : (inst.description || '').split('\n')[0].slice(0, 200),
-        url: source.redact ? (source.url || '') : (inst.url || source.url || ''),
-        when: tbc ? 'Time TBC' : '',
+        where: source.redact ? (source.where || '') : cleanWhere(inst.location) || source.where || '',
+        note: source.redact ? '' : (inst.description || '').split('\n')[0].slice(0, 200) || source.note || '',
+        url: source.redact ? (source.link || '') : (inst.url || source.link || ''),   // never the feed address itself
+        when: tbc ? 'Time TBC' : (!inst.start.time && source.when ? source.when : ''),
+        regular: source.regular === true || !!(e.rrule && /^(WEEKLY|DAILY)$/i.test(e.rrule.FREQ || '')),
         source: source.id,
       });
     }
   }
   return out;
 }
+
+// socials and club events the committee lists in data/events.json (quiz nights, parties, live music...)
+export function eventsFromList(list, from, to) {
+  return (list || []).filter((e) => e && e.title && e.date && e.date >= from && e.date <= to).map((e) => ({
+    id: `events:${e.id || e.title}:${e.date}`,
+    title: e.title, date: e.date, start: e.start || null, end: e.end || null,
+    sport: e.sport || 'club', kind: 'event', place: 'home', junior: !!e.junior,
+    where: e.where || '', note: e.blurb || '', url: e.tickets || e.url || '',
+    when: e.when || '', price: e.price || '', example: !!e.example,
+    regular: false, source: 'events',
+  }));
+}
+// a social or club event, as opposed to a match or a training session
+export const isSocial = (ev) => !ev.regular && ev.kind === 'event';
 
 // the club's regular weekly sessions (data/regular.json)
 export function eventsFromRegular(list, from, to) {
@@ -211,7 +231,7 @@ export function eventsFromRegular(list, from, to) {
         title: r.title, date: d, start: r.start || null, end: r.end || null,
         sport: r.sport || 'club', kind: r.kind || 'session', place: 'home',
         junior: !!r.junior, where: r.where || '', note: r.note || '', url: r.url || '',
-        when: r.when || '', source: 'regular',
+        when: r.when || '', source: 'regular', regular: true,
       });
     }
   }
@@ -233,4 +253,19 @@ export function matches(ev, f) {
     if (!f.q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false;
   }
   return true;
+}
+
+// The weekly timetable: each regular session once, Monday to Sunday.
+export function weeklyTimetable(events) {
+  const seen = new Map();
+  for (const e of events) {
+    if (!e.regular) continue;
+    const dow = (new Date(e.date + 'T12:00:00Z').getUTCDay() + 6) % 7;     // Monday = 0
+    const key = `${dow}|${e.start || e.when}|${e.title}|${e.sport}`;
+    if (!seen.has(key)) seen.set(key, { ...e, dow });
+  }
+  const days = [[], [], [], [], [], [], []];
+  for (const e of seen.values()) days[e.dow].push(e);
+  for (const d of days) d.sort((a, b) => (a.start || (a.when === 'Morning' ? '09:00' : a.when === 'Afternoon' ? '13:00' : '18:00')).localeCompare(b.start || (b.when === 'Morning' ? '09:00' : b.when === 'Afternoon' ? '13:00' : '18:00')));
+  return days;
 }

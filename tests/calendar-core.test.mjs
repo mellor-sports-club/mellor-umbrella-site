@@ -1,7 +1,7 @@
 // node --test tests/   (Node 20+, no packages needed)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseICS, eventsFromICS, eventsFromRegular, sortEvents, matches } from '../assets/calendar-core.js';
+import { parseICS, eventsFromICS, eventsFromRegular, eventsFromList, isSocial, sortEvents, matches } from '../assets/calendar-core.js';
 
 const ics = (...events) => ['BEGIN:VCALENDAR', 'VERSION:2.0', ...events.flat(), 'END:VCALENDAR'].join('\r\n');
 const ev = (lines) => ['BEGIN:VEVENT', ...lines, 'END:VEVENT'];
@@ -92,4 +92,53 @@ test('filters: sport, kind, place, juniors and search combine', () => {
   assert.ok(!matches(e, { place: 'away' }));
   assert.ok(!matches(e, { q: 'cricket' }));
   assert.ok(!matches({ ...e, junior: false }, { junior: true }));
+});
+
+import { weeklyTimetable } from '../assets/calendar-core.js';
+test('weekly repeats are regular sessions; one-offs are not; the timetable lists each session once', () => {
+  const text = ics(
+    ev(['UID:w', 'DTSTART;TZID=Europe/London:20261201T190000', 'RRULE:FREQ=WEEKLY', 'SUMMARY:[Badminton] Club night']),
+    ev(['UID:o', 'DTSTART;TZID=Europe/London:20261205T200000', 'SUMMARY:Quiz night']),
+  );
+  const out = eventsFromICS(text, { id: 'club' }, '2026-12-01', '2026-12-31');
+  assert.ok(out.filter((e) => e.title === 'Club night').every((e) => e.regular));
+  assert.ok(out.filter((e) => e.title === 'Quiz night').every((e) => !e.regular));
+  const reg = eventsFromRegular([{ id: 's', day: 'Sat', start: '14:00', title: 'Social tennis', sport: 'tennis' }], '2026-12-01', '2026-12-31');
+  const week = weeklyTimetable([...out, ...reg]);
+  assert.deepEqual(week.map((d) => d.map((e) => e.title)), [[], ['Club night'], [], [], [], ['Social tennis'], []]);
+});
+
+test('a whole-league feed keeps only Mellor matches, labels the time and tidies the venue', () => {
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0',
+    'BEGIN:VEVENT', 'UID:1', 'SUMMARY:Mellor A vs Aerospace A', 'DTSTART;VALUE=DATE:20261210', 'DTEND;VALUE=DATE:20261211',
+    'LOCATION:Mellor Sports Club\\, 215 Longhust Lane\\, Mellor SK6 5PN https://go', ' o.gl/maps/kC6bEqsZ4542', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:2', 'SUMMARY:Manor A vs Shell C', 'DTSTART;VALUE=DATE:20261210', 'DTEND;VALUE=DATE:20261211', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:3', 'SUMMARY:Disley A vs Mellor B', 'DTSTART;VALUE=DATE:20261211', 'DTEND;VALUE=DATE:20261212',
+    'LOCATION:Disley Amalgamated Sports Club\\, Disley SK12 2DD https://goo.gl/maps/x', 'END:VEVENT',
+    'END:VCALENDAR'].join('\r\n');
+  const src = { id: 'bad', sport: 'badminton', kind: 'match', include: '\\bMellor [A-Z]\\b', when: 'Evening', note: 'Stockport league', link: 'https://example.org/results', url: 'https://example.org/feed.ics' };
+  const evs = eventsFromICS(ics, src, '2026-12-01', '2026-12-31');
+  assert.equal(evs.length, 2);
+  assert.equal(evs[0].when, 'Evening');
+  assert.equal(evs[0].place, 'home');
+  assert.equal(evs[0].where, 'Mellor Sports Club, 215 Longhust Lane, Mellor SK6 5PN');
+  assert.equal(evs[1].place, 'away');
+  assert.equal(evs[1].where, 'Disley Amalgamated Sports Club, Disley SK12 2DD');
+  assert.equal(evs[1].note, 'Stockport league');
+  assert.equal(evs[1].url, 'https://example.org/results');
+});
+
+test('club events from data/events.json are socials, in range only, with price and example flag', () => {
+  const list = [
+    { id: 'quiz', title: 'Quiz night', date: '2026-12-11', start: '19:30', blurb: 'Teams of six.', price: '£2', tickets: 'https://example.org/t', example: true },
+    { id: 'old', title: 'Old party', date: '2026-11-01' },
+    { title: 'No date' },
+  ];
+  const evs = eventsFromList(list, '2026-12-01', '2026-12-31');
+  assert.equal(evs.length, 1);
+  assert.deepEqual([evs[0].sport, evs[0].kind, evs[0].price, evs[0].example, evs[0].url, evs[0].note], ['club', 'event', '£2', true, 'https://example.org/t', 'Teams of six.']);
+  assert.ok(isSocial(evs[0]));
+  assert.ok(!isSocial({ kind: 'match', regular: false }));
+  assert.ok(!isSocial({ kind: 'event', regular: true }));
 });

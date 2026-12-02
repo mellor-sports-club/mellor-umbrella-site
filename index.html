@@ -13,23 +13,44 @@
 <div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><span class="mark" aria-hidden="true">M</span><span>Mellor Sports Club<small>Longhurst Lane &middot; since 1953</small></span></a>
+    <a class="brand" href="/"><img src="/assets/logos/club-header.jpg" width="112" height="58" alt="Mellor Sports Club, home"></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/events.html">Events</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
   </div>
 </header>
 <main id="main">
 
 <section class="hero on-navy">
   <svg class="ground" viewBox="0 0 560 260" aria-hidden="true"><path d="M0 200 Q140 150 280 170 T560 140 V260 H0Z" fill="#0A2B5E"/><rect x="250" y="112" width="190" height="62" fill="#123A73"/><rect x="236" y="100" width="218" height="14" fill="#1B4A88"/><rect x="270" y="128" width="30" height="22" fill="#2B5672"/><rect x="316" y="128" width="30" height="22" fill="#2B5672"/><rect x="362" y="128" width="30" height="22" fill="#2B5672"/><circle cx="500" cy="118" r="34" fill="#0E3166"/><rect x="497" y="140" width="6" height="40" fill="#0E3166"/></svg>
-  <div class="wrap">
-    <p class="eyebrow" style="color:var(--red-on-navy)">Longhurst Lane, Mellor &middot; since 1953</p>
+  <div class="wrap hero-grid">
+    <div class="hero-main">
+    <p class="eyebrow" style="color:var(--red-on-navy)">Longhurst Lane, Mellor</p>
     <h1>Four sports.<br>One ground.<br><span class="accent">Everybody welcome.</span></h1>
     <p class="lede" style="color:#DCE4F0">Lacrosse, cricket, tennis and badminton at the top of the village, with a clubhouse, a bar and a room for a hundred. You don&rsquo;t have to play anything to belong here.</p>
     <div class="btns">
       <a class="btn" href="/whats-on.html">See what&rsquo;s on</a>
       <a class="btn ghost" href="#sports">Find your sport</a>
     </div>
+    </div>
+    <aside class="coming" id="coming" aria-labelledby="coming-h" hidden>
+      <div class="coming-head"><h2 id="coming-h">Coming up at the club</h2><a href="/events.html">All events &rarr;</a></div>
+      <div id="coming-list"></div>
+      <p class="coming-note small" id="coming-note" hidden>Examples to show how this works. The committee will add the real events.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="quick" aria-labelledby="quick-h">
+  <div class="wrap">
+    <h2 id="quick-h" class="quick-h">What are you looking for?</h2>
+    <ul class="tasks">
+      <li data-consult-open hidden><a class="task hot" data-consult-link href="https://mellor2035.vercel.app/" rel="noopener"><strong>Have your say on Mellor 2035</strong><span data-consult-days>The consultation is open</span></a></li>
+      <li><a class="task" href="/whats-on.html"><strong>Fixtures and what&rsquo;s on</strong><span>Every match and event, in one calendar</span></a></li>
+      <li><a class="task" href="#sports"><strong>Play or join a section</strong><span>Lacrosse, cricket, tennis, badminton</span></a></li>
+      <li><a class="task" data-courts-link href="https://clubspark.lta.org.uk/mellorltc/Booking" rel="noopener"><strong>Book a tennis court</strong><span>Members, on ClubSpark</span></a></li>
+      <li><a class="task" href="/clubhouse.html#book"><strong>Hire the function room</strong><span>Parties, wakes, meetings, classes</span></a></li>
+      <li><a class="task" href="/keep-the-club.html"><strong>Help the club</strong><span>Time, materials or money</span></a></li>
+    </ul>
   </div>
 </section>
 
@@ -42,10 +63,10 @@
     <div class="grid four" id="sport-cards">
       <noscript>
         <ul>
-          <li><a href="https://www.mellorlacrosse.com/">Lacrosse</a></li>
-          <li><a href="https://mellor.play-cricket.com/">Cricket</a></li>
-          <li><a href="https://clubspark.lta.org.uk/mellorltc">Tennis</a></li>
-          <li><a href="/whats-on.html?sport=badminton">Badminton</a></li>
+          <li><a href="/lacrosse.html">Lacrosse</a></li>
+          <li><a href="/cricket.html">Cricket</a></li>
+          <li><a href="/tennis.html">Tennis</a></li>
+          <li><a href="/badminton.html">Badminton</a></li>
         </ul>
       </noscript>
     </div>
@@ -54,32 +75,62 @@
 
 <section class="band wash" aria-labelledby="soon-h">
   <div class="wrap">
-    <div class="grid two">
-      <div>
-        <div class="section-head" style="margin-bottom:14px">
-          <div><p class="eyebrow">This week at Mellor</p><h2 id="soon-h">Coming up</h2></div>
-          <a href="/whats-on.html">The full calendar &rarr;</a>
-        </div>
-        <ul class="agenda" id="soon" aria-live="polite"><li class="small">Loading the club calendar&hellip;</li></ul>
+    <div class="section-head">
+      <div><p class="eyebrow">What&rsquo;s on at Mellor</p><h2 id="soon-h">The month ahead</h2><p class="small" style="margin:6px 0 0">Matches, events and socials. Tap a day for everything on.</p></div>
+      <a href="/whats-on.html">The full calendar &rarr;</a>
+    </div>
+    <div id="ahead"><p class="small">Loading the club calendar&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="week-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Turn up and play</p><h2 id="week-h">Every week at Mellor</h2></div>
+      <p class="small" style="max-width:44ch;margin:0">The regular sessions. Times the sections haven&rsquo;t published yet show when in the day they run.</p>
+    </div>
+    <div id="week"><p class="small">Loading&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band navy on-navy" aria-labelledby="keep-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Keep the club at its best</p><h2 id="keep-h" style="color:#fff">Jobs that need a hand</h2></div>
+      <a href="/keep-the-club.html" style="color:#fff">Everything that&rsquo;s planned &rarr;</a>
+    </div>
+    <div class="grid four" id="keep"></div>
+  </div>
+</section>
+
+<section class="band lotto-band" aria-labelledby="lotto-h">
+  <div class="wrap lotto-strip">
+    <div class="balls" aria-hidden="true"><span>7</span><span>23</span><span>58</span></div>
+    <div>
+      <p class="eyebrow">Mellor 100 Club</p>
+      <h2 id="lotto-h">&pound;1 a month. &pound;50 to win. The rest keeps the club going.</h2>
+    </div>
+    <a class="btn" href="/mellor-100-club.html">Get a number</a>
+  </div>
+</section>
+
+<section class="band" aria-label="Mellor 2035 and the clubhouse">
+  <div class="wrap grid two">
+    <div class="card" style="border-top:5px solid var(--red)">
+      <p class="eyebrow">Mellor 2035</p>
+      <h3>Have your say on the future of the club</h3>
+      <p>The first step in agreeing a long-term plan for the clubhouse and the facilities everyone shares. About ten minutes, and anonymous.</p>
+      <p class="small" data-consult-status></p>
+      <div class="btns" style="margin-top:8px">
+        <a class="btn" data-consult-link data-consult-open href="https://mellor2035.vercel.app/">Have your say</a>
+        <a class="btn ghost" href="/mellor-2035.html">About Mellor 2035</a>
       </div>
-      <div class="grid" style="align-content:start">
-        <div class="card" style="border-top:5px solid var(--red)">
-          <p class="eyebrow">Mellor 2035</p>
-          <h3>Have your say on the future of the club</h3>
-          <p>The first step in agreeing a long-term plan for the clubhouse and the facilities everyone shares. About ten minutes, and anonymous.</p>
-          <p class="small" data-consult-status></p>
-          <div class="btns" style="margin-top:8px">
-            <a class="btn" data-consult-link data-consult-open href="https://mellor2035.vercel.app/">Have your say</a>
-            <a class="btn ghost" href="/mellor-2035.html">About Mellor 2035</a>
-          </div>
-        </div>
-        <div class="card" style="border-top:5px solid var(--club)">
-          <p class="eyebrow">Clubhouse &amp; hire</p>
-          <h3>A room for a hundred, at the top of the village</h3>
-          <p>Birthdays, wakes, christenings, meetings and classes. You don&rsquo;t have to be a member to hire the function room.</p>
-          <div class="btns" style="margin-top:8px"><a class="btn ghost" href="/clubhouse.html">Facilities and booking</a></div>
-        </div>
-      </div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--club)">
+      <p class="eyebrow">Clubhouse &amp; hire</p>
+      <h3>A room for a hundred, at the top of the village</h3>
+      <p>Birthdays, wakes, christenings, meetings and classes. You don&rsquo;t have to be a member to hire the function room.</p>
+      <div class="btns" style="margin-top:8px"><a class="btn ghost" href="/clubhouse.html">Facilities and booking</a></div>
     </div>
   </div>
 </section>
@@ -89,51 +140,76 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <h3>Mellor Sports Club</h3>
+        <img class="foot-logo" src="/assets/logos/club.jpg" width="200" height="125" alt="Mellor Sports Club: supporting community sport" loading="lazy">
         <p>215 Longhurst Lane, Mellor, Stockport SK6 5PN</p>
         <p><a data-club-email href="mailto:mellorsportsclub@hotmail.com">mellorsportsclub@hotmail.com</a><br><a data-club-phone href="tel:07541800108">07541 800108</a></p>
       </div>
       <div>
         <h3>Our sports</h3>
         <ul data-section-links>
-          <li><a href="/whats-on.html?sport=lacrosse">Lacrosse</a></li><li><a href="/whats-on.html?sport=cricket">Cricket</a></li>
-          <li><a href="/whats-on.html?sport=tennis">Tennis</a></li><li><a href="/whats-on.html?sport=badminton">Badminton</a></li>
+          <li><a href="/lacrosse.html">Lacrosse</a></li><li><a href="/cricket.html">Cricket</a></li>
+          <li><a href="/tennis.html">Tennis</a></li><li><a href="/badminton.html">Badminton</a></li>
         </ul>
       </div>
       <div>
         <h3>The club</h3>
         <ul>
           <li><a href="/whats-on.html">What&rsquo;s on</a></li>
+          <li><a href="/events.html">Events and socials</a></li>
           <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
+          <li><a href="/mellor-100-club.html">Mellor 100 Club</a></li>
           <li><a href="/mellor-2035.html">Mellor 2035</a></li>
           <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
         </ul>
       </div>
     </div>
-    <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results.</p>
+    <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results; badminton league matches from the Stockport &amp; District Badminton League.</p>
   </div>
 </footer>
 <script type="module">
-import { config, loadCalendar, agendaHTML, esc, safeUrl, $ } from '/assets/site.js';
-import { londonParts, addDays } from '/assets/calendar-core.js';
+import { config, loadCalendar, esc, safeUrl, timetableHTML, daysLeft, socialHTML, $ } from '/assets/site.js';
+import { isSocial, londonParts } from '/assets/calendar-core.js';
+import { monthAhead } from '/assets/month-ahead.js';
 
 config().then((c) => {
+  const courts = c.booking && safeUrl(c.booking.courtsUrl);
+  if (courts) document.querySelectorAll('[data-courts-link]').forEach((a) => { a.href = c.booking.courtsUrl; });
+  const k = c.consultation;
+  if (k) { const left = daysLeft(k.closes); document.querySelectorAll('[data-consult-days]').forEach((el) => {
+    el.textContent = left > 1 ? `Open until ${k.closesText}: ${left} days left` : left === 1 ? 'Closes tomorrow' : left === 0 ? 'Closes today' : ''; }); }
   $('#sport-cards').innerHTML = c.sections.map((s) => `
     <article class="card sport c-${esc(s.id)}">
+      ${s.logo ? `<img class="sport-badge" src="${esc(s.logo)}" alt="" loading="lazy">` : ''}
       <div class="since">${s.since ? 'Since ' + esc(s.since) : '&nbsp;'}</div>
-      <h3>${esc(s.name)}</h3>
-      <p>${esc(s.line)}</p>
+      <h3><a class="stretch" href="/${esc(s.id)}.html">${esc(s.name)}</a></h3>
+      <p class="sport-line">${esc(s.line)}</p>
+      ${s.notice ? `<p class="card-notice">${esc(s.notice)}</p>` : ''}
       <div class="links">
-        ${safeUrl(s.url) ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cta)} &rarr;</a>` : ''}
-        <a href="/whats-on.html?sport=${esc(s.id)}">${esc(s.name)} on the club calendar</a>
+        <a href="/${esc(s.id)}.html" tabindex="-1" aria-hidden="true" class="sport-more">${esc(s.name)} at Mellor &rarr;</a>
+        ${safeUrl(s.url) ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cta)}</a>` : ''}
       </div>
     </article>`).join('');
 });
 
-loadCalendar(14).then(({ events }) => {
-  const today = londonParts().date, end = addDays(today, 7), now = londonParts().time;
-  const soon = events.filter((e) => e.date >= today && e.date <= end && !(e.date === today && e.start && e.start < now)).slice(0, 8);
-  $('#soon').innerHTML = soon.length ? agendaHTML(soon) : '<li class="empty">Nothing on the calendar for the next seven days yet.</li>';
+fetch('/data/projects.json').then((r) => r.json()).then((d) => {
+  const open = d.projects.filter((p) => p.status !== 'done').slice(0, 4);
+  $('#keep').innerHTML = open.map((p) => `<a class="card keep-card" href="/keep-the-club.html#projects">
+    <span class="small">${esc(p.area)}</span><h3>${esc(p.title)}</h3>
+    <span class="small">Needs: ${[p.needs.time && 'time', (p.needs.materials || []).length && 'materials', p.needs.money && 'money'].filter(Boolean).join(', ')}</span></a>`).join('')
+    + (d.examples ? '<p class="small" style="color:#B9C6DA;grid-column:1/-1">Examples to show how this works. The committee will set the real list.</p>' : '');
+}).catch(() => {});
+
+loadCalendar(120).then(({ events }) => {
+  monthAhead($('#ahead'), events, { limit: 4 });
+  $('#week').innerHTML = timetableHTML(events);
+  const today = londonParts().date;
+  const next = events.filter((e) => isSocial(e) && e.date >= today).slice(0, 3);
+  if (next.length) {
+    $('#coming-list').innerHTML = next.map((e) => socialHTML(e, { href: '/events.html#' + e.id.replace(/[^\w-]/g, '-') })).join('');
+    $('#coming-note').hidden = !next.some((e) => e.example);
+    $('#coming').hidden = false;
+  }
 });
 </script>
 </body>

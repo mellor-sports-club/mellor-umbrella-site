@@ -1,0 +1,53 @@
+{
+  "_about": "Socials and club events: quiz nights, parties, live music, race nights, presentation evenings, the AGM. Each appears on the Events page, in the 'Coming up' panel on the home page and on the club calendar. Fields: title and date (YYYY-MM-DD) are required; start and end (HH:MM), blurb (one or two sentences), price (as you want it shown, e.g. '£5 a team of up to 6'), tickets (a https link, e.g. Ticket Tailor), sport (only if a section is running it), where (only if it isn't the clubhouse). Past events drop off by themselves. Delete the example entries and set examples to false once real events are added. Events the club puts in its shared Google Calendar also show here, so use whichever is easier.",
+  "examples": true,
+  "events": [
+    {
+      "id": "xmas-quiz-2026",
+      "title": "Christmas quiz night",
+      "date": "2026-12-11",
+      "start": "19:30",
+      "blurb": "Teams of up to six, a picture round and a festive final round. The bar is open.",
+      "price": "£2 a head",
+      "example": true
+    },
+    {
+      "id": "carols-2026",
+      "title": "Carols and mince pies in the bar",
+      "date": "2026-12-20",
+      "start": "17:00",
+      "end": "19:00",
+      "blurb": "An early-evening sing-along for all ages, with mulled wine and mince pies.",
+      "price": "Free",
+      "example": true
+    },
+    {
+      "id": "nye-2026",
+      "title": "New Year's Eve party",
+      "date": "2026-12-31",
+      "start": "20:00",
+      "end": "00:30",
+      "blurb": "A DJ, a buffet and the countdown to 2027 at the top of the village.",
+      "price": "Tickets £15",
+      "example": true
+    },
+    {
+      "id": "burns-2027",
+      "title": "Burns Night supper",
+      "date": "2027-01-23",
+      "start": "19:00",
+      "blurb": "Haggis, neeps and tatties, the Address to a Haggis and a dram for those who want one.",
+      "price": "Tickets £25",
+      "example": true
+    },
+    {
+      "id": "race-night-2027",
+      "title": "Race night",
+      "date": "2027-02-13",
+      "start": "19:30",
+      "blurb": "Sponsor a horse, back your favourite and help raise money for the new clubhouse kitchen.",
+      "price": "£5 entry",
+      "example": true
+    }
+  ]
+}
