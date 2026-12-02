@@ -72,3 +72,7 @@ npm test                     # calendar tests (Node 20+, no packages needed)
 Cloudflare Pages, from this repository's `main` branch. No build step: the output directory is the repository root. Fonts are Barlow and Barlow Condensed (SIL Open Font License, `assets/fonts/OFL.txt`), served from the site itself.
 
 See `CONTRIBUTING.md` for how to make a change.
+
+## Logos
+
+`assets/logos/` holds the club and section logos, copied from the club's own websites (mellorsportsclub.com, December 2026), trimmed and resized. Each section can replace its file with a better original at any time; keep the same file name.

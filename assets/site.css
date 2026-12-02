@@ -42,8 +42,6 @@ p { margin: 0 0 1em; }
 .top .wrap { display: flex; align-items: center; gap: 20px; min-height: 64px; }
 .brand { color: #fff; text-decoration: none; display: flex; align-items: center; gap: 10px; font: 700 22px/1 var(--head); letter-spacing: .02em; }
 .brand:hover { color: #fff; }
-.brand .mark { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--red-on-navy); display: grid; place-items: center; font-size: 17px; }
-.brand small { display: block; font: 500 11px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: #B9C6DA; margin-top: 3px; }
 .nav { margin-left: auto; display: flex; gap: 2px; }
 .nav a { color: #DCE4F0; text-decoration: none; padding: 9px 12px; border-radius: 6px; font-weight: 500; font-size: 16px; }
 .nav a:hover { background: rgba(255,255,255,.08); color: #fff; }
@@ -285,3 +283,11 @@ p { margin: 0 0 1em; }
 .lotto-strip h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
 .lotto-strip .balls { margin: 0; }
 @media (max-width: 760px) { .lotto-strip { grid-template-columns: 1fr; gap: 14px; } }
+
+/* Club and section logos (taken from the club's own websites) */
+.brand img { display: block; height: 58px; width: auto; border-radius: 4px; }
+.foot-logo { display: block; width: 200px; height: auto; border-radius: 4px; margin-bottom: 12px; }
+.sport-badge { display: block; height: 72px; width: auto; max-width: 100%; object-fit: contain; margin-bottom: 12px; }
+.sport-head { display: flex; align-items: center; gap: 20px; }
+.sport-logo { flex: none; width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 12px; padding: 8px; }
+@media (max-width: 560px) { .sport-logo { width: 72px; height: 72px; } .sport-head { gap: 14px; } }

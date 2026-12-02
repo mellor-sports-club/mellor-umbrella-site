@@ -14,7 +14,8 @@
       "since": "1925",
       "line": "Fifteen teams from under-8s to the men's first team, in the top flight of English lacrosse.",
       "url": "https://mellor-connect-lacrosse.vercel.app/",
-      "cta": "The Mellor Lacrosse website"
+      "cta": "The Mellor Lacrosse website",
+      "logo": "/assets/logos/lacrosse.png"
     },
     {
       "id": "cricket",
@@ -22,7 +23,8 @@
       "since": "c.1909",
       "line": "A Saturday senior side and junior cricket from under-9s to under-15s, through the summer.",
       "url": "https://mellor.play-cricket.com/",
-      "cta": "Mellor Cricket on Play-Cricket"
+      "cta": "Mellor Cricket on Play-Cricket",
+      "logo": "/assets/logos/cricket.png"
     },
     {
       "id": "tennis",
@@ -30,7 +32,8 @@
       "since": "",
       "line": "Four all-weather courts, two floodlit until 10pm. Join or renew, book a court and keep your details up to date on ClubSpark, the LTA's system for registered venues.",
       "url": "https://clubspark.lta.org.uk/mellorltc",
-      "cta": "Join, renew or book a court on ClubSpark"
+      "cta": "Join, renew or book a court on ClubSpark",
+      "logo": "/assets/logos/tennis.png"
     },
     {
       "id": "badminton",
@@ -38,7 +41,8 @@
       "since": "1950s",
       "line": "Club nights on the sprung floor in the hall, junior coaching, and teams in two local leagues.",
       "url": "https://mellor.nautilushq.co.uk/",
-      "cta": "Mellor Badminton"
+      "cta": "Mellor Badminton",
+      "logo": "/assets/logos/badminton.png"
     }
   ],
   "consultation": {
