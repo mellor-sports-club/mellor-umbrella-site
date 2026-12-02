@@ -2,9 +2,10 @@
 // so a section can link straight to its own view, e.g. /whats-on.html?sport=tennis
 import { SPORTS, KINDS, matches, londonParts, addDays } from './calendar-core.js';
 import { $, esc, loadCalendar, agendaHTML, eventHTML, longDay } from './site.js';
+import { monthAhead } from './month-ahead.js';
 
 const PAGE = 60;
-const state = { sport: [], kind: [], place: '', junior: false, q: '', view: 'list', month: '', day: '', shown: PAGE };
+const state = { sport: [], kind: [], place: '', junior: false, q: '', view: 'ahead', month: '', day: '', shown: PAGE };
 let data = { events: [], sources: [], live: false };
 
 // ── address ↔ state
@@ -16,7 +17,7 @@ function readURL() {
   state.place = ['home', 'away'].includes(p.get('place')) ? p.get('place') : '';
   state.junior = p.get('junior') === '1';
   state.q = (p.get('q') || '').slice(0, 60);
-  state.view = p.get('view') === 'month' ? 'month' : 'list';
+  state.view = ['list', 'month'].includes(p.get('view')) ? p.get('view') : 'ahead';
   state.month = /^\d{4}-\d{2}$/.test(p.get('m') || '') ? p.get('m') : '';
 }
 function writeURL() {
@@ -26,6 +27,7 @@ function writeURL() {
   if (state.place) p.set('place', state.place);
   if (state.junior) p.set('junior', '1');
   if (state.q) p.set('q', state.q);
+  if (state.view === 'list') p.set('view', 'list');
   if (state.view === 'month') { p.set('view', 'month'); if (state.month) p.set('m', state.month); }
   const qs = p.toString();
   history.replaceState(null, '', location.pathname + (qs ? '?' + qs : ''));
@@ -131,11 +133,18 @@ function render() {
   const n = activeCount();
   $('#f-active').textContent = n ? `(${n} on)` : '';
   const list = filtered();
-  $('#out').innerHTML = state.view === 'month' ? renderMonth(list) : renderList(list);
+  if (state.view === 'ahead') {
+    const today = londonParts().date;
+    $('#count').textContent = '';
+    monthAhead($('#out'), list, { chips: false });
+    const n = list.filter((e) => e.date >= today && e.date <= addDays(today, 28)).length;
+    $('#count').textContent = n === 1 ? '1 thing in the next four weeks' : `${n} things in the next four weeks`;
+  } else $('#out').innerHTML = state.view === 'month' ? renderMonth(list) : renderList(list);
   renderStatus();
 }
 
 $('#out').addEventListener('click', (e) => {
+  if (e.target.closest('.ma')) return;   // the month-ahead calendar handles its own clicks
   const t = e.target.closest('button'); if (!t) return;
   if (t.hasAttribute('data-more')) { state.shown += PAGE; render(); }
   if (t.hasAttribute('data-clear')) $('#clear').click();

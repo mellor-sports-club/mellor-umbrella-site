@@ -54,32 +54,31 @@
 
 <section class="band wash" aria-labelledby="soon-h">
   <div class="wrap">
-    <div class="grid two">
-      <div>
-        <div class="section-head" style="margin-bottom:14px">
-          <div><p class="eyebrow">This week at Mellor</p><h2 id="soon-h">Coming up</h2></div>
-          <a href="/whats-on.html">The full calendar &rarr;</a>
-        </div>
-        <ul class="agenda" id="soon" aria-live="polite"><li class="small">Loading the club calendar&hellip;</li></ul>
+    <div class="section-head">
+      <div><p class="eyebrow">What&rsquo;s on at Mellor</p><h2 id="soon-h">The month ahead</h2></div>
+      <a href="/whats-on.html">The full calendar &rarr;</a>
+    </div>
+    <div id="ahead"><p class="small">Loading the club calendar&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Mellor 2035 and the clubhouse">
+  <div class="wrap grid two">
+    <div class="card" style="border-top:5px solid var(--red)">
+      <p class="eyebrow">Mellor 2035</p>
+      <h3>Have your say on the future of the club</h3>
+      <p>The first step in agreeing a long-term plan for the clubhouse and the facilities everyone shares. About ten minutes, and anonymous.</p>
+      <p class="small" data-consult-status></p>
+      <div class="btns" style="margin-top:8px">
+        <a class="btn" data-consult-link data-consult-open href="https://mellor2035.vercel.app/">Have your say</a>
+        <a class="btn ghost" href="/mellor-2035.html">About Mellor 2035</a>
       </div>
-      <div class="grid" style="align-content:start">
-        <div class="card" style="border-top:5px solid var(--red)">
-          <p class="eyebrow">Mellor 2035</p>
-          <h3>Have your say on the future of the club</h3>
-          <p>The first step in agreeing a long-term plan for the clubhouse and the facilities everyone shares. About ten minutes, and anonymous.</p>
-          <p class="small" data-consult-status></p>
-          <div class="btns" style="margin-top:8px">
-            <a class="btn" data-consult-link data-consult-open href="https://mellor2035.vercel.app/">Have your say</a>
-            <a class="btn ghost" href="/mellor-2035.html">About Mellor 2035</a>
-          </div>
-        </div>
-        <div class="card" style="border-top:5px solid var(--club)">
-          <p class="eyebrow">Clubhouse &amp; hire</p>
-          <h3>A room for a hundred, at the top of the village</h3>
-          <p>Birthdays, wakes, christenings, meetings and classes. You don&rsquo;t have to be a member to hire the function room.</p>
-          <div class="btns" style="margin-top:8px"><a class="btn ghost" href="/clubhouse.html">Facilities and booking</a></div>
-        </div>
-      </div>
+    </div>
+    <div class="card" style="border-top:5px solid var(--club)">
+      <p class="eyebrow">Clubhouse &amp; hire</p>
+      <h3>A room for a hundred, at the top of the village</h3>
+      <p>Birthdays, wakes, christenings, meetings and classes. You don&rsquo;t have to be a member to hire the function room.</p>
+      <div class="btns" style="margin-top:8px"><a class="btn ghost" href="/clubhouse.html">Facilities and booking</a></div>
     </div>
   </div>
 </section>
@@ -115,7 +114,7 @@
 </footer>
 <script type="module">
 import { config, loadCalendar, agendaHTML, esc, safeUrl, $ } from '/assets/site.js';
-import { londonParts, addDays } from '/assets/calendar-core.js';
+import { monthAhead } from '/assets/month-ahead.js';
 
 config().then((c) => {
   $('#sport-cards').innerHTML = c.sections.map((s) => `
@@ -130,11 +129,7 @@ config().then((c) => {
     </article>`).join('');
 });
 
-loadCalendar(14).then(({ events }) => {
-  const today = londonParts().date, end = addDays(today, 7), now = londonParts().time;
-  const soon = events.filter((e) => e.date >= today && e.date <= end && !(e.date === today && e.start && e.start < now)).slice(0, 8);
-  $('#soon').innerHTML = soon.length ? agendaHTML(soon) : '<li class="empty">Nothing on the calendar for the next seven days yet.</li>';
-});
+loadCalendar(40).then(({ events }) => monthAhead($('#ahead'), events));
 </script>
 </body>
 </html>

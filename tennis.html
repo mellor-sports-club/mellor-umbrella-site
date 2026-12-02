@@ -51,10 +51,10 @@
 <section class="band wash" aria-labelledby="soon-h">
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow">Tennis at Mellor</p><h2 id="soon-h">Coming up</h2></div>
+      <div><p class="eyebrow">Tennis at Mellor</p><h2 id="soon-h">The month ahead</h2></div>
       <a href="/whats-on.html?sport=tennis">All tennis dates &rarr;</a>
     </div>
-    <ul class="agenda" id="soon" aria-live="polite"><li class="small">Loading the club calendar&hellip;</li></ul>
+    <div id="soon"><p class="small">Loading the club calendar&hellip;</p></div>
   </div>
 </section>
 
@@ -101,13 +101,9 @@
   </div>
 </footer>
 <script type="module">
-import { loadCalendar, agendaHTML, $ } from '/assets/site.js';
-import { londonParts } from '/assets/calendar-core.js';
-loadCalendar(120).then(({ events }) => {
-  const today = londonParts().date;
-  const list = events.filter((e) => e.sport === 'tennis' && e.date >= today).slice(0, 8);
-  $('#soon').innerHTML = list.length ? agendaHTML(list) : '<li class="empty">No tennis dates on the club calendar yet.</li>';
-});
+import { loadCalendar, $ } from '/assets/site.js';
+import { monthAhead } from '/assets/month-ahead.js';
+loadCalendar(40).then(({ events }) => monthAhead($('#soon'), events, { sports: ['tennis'] }));
 </script>
 </body>
 </html>
