@@ -168,3 +168,11 @@ export function socialHTML(ev, { full = false, href = '' } = {}) {
     </div>
   </${tag}>`;
 }
+
+// note bar: hide for the rest of the visit
+(() => {
+  const d = document.getElementById('demo'); if (!d) return;
+  try { if (sessionStorage.getItem('demoOff')) d.classList.add('off'); } catch (e) {}
+  const x = d.querySelector('.demo-x');
+  if (x) x.addEventListener('click', () => { d.classList.add('off'); try { sessionStorage.setItem('demoOff', '1'); } catch (e) {} });
+})();
