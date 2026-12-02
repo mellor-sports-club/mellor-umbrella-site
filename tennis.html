@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="s-tennis">
 <a class="skip" href="#main">Skip to content</a>
 <div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
 <header class="top">
@@ -24,18 +24,82 @@
   <div class="wrap">
     <div class="sport-head">
       <img class="sport-logo" src="/assets/logos/tennis.png" alt="Tennis section badge" width="96" height="96">
-      <div><p class="eyebrow" style="color:var(--red-on-navy)">Four courts on the ground</p>
+      <div><p class="eyebrow">Four courts on the ground</p>
       <h1>Tennis at Mellor</h1></div>
     </div>
     <p class="lede" style="color:#DCE4F0">Four all-weather courts at the top of the village, two of them floodlit until 10pm. Affiliated to Cheshire LTA.</p>
     <div class="btns">
-      <a class="btn" href="https://clubspark.lta.org.uk/mellorltc" rel="noopener">Join or renew your membership</a>
-      <a class="btn ghost" href="/whats-on.html?sport=tennis">Tennis on the club calendar</a>
+      <a class="btn" href="#book">Book a court</a>
+      <a class="btn ghost" href="#join">Join or renew</a>
     </div>
   </div>
 </section>
 
-<section class="band" aria-labelledby="glance-h">
+<section class="band" id="book" aria-labelledby="book-h">
+  <div class="wrap grid two">
+    <div>
+      <p class="eyebrow">Members</p>
+      <h2 id="book-h">Book a court</h2>
+      <ol class="how">
+        <li><strong>Pick a day and time</strong> on the booking sheet. Four all-weather courts, two of them floodlit.</li>
+        <li><strong>Sign in</strong> with your LTA or ClubSpark account, the same one you joined with.</li>
+        <li><strong>Confirm</strong>, and pay if the slot has a charge. ClubSpark emails you the booking.</li>
+      </ol>
+      <p class="small">Bookings and payments are handled by ClubSpark, the LTA&rsquo;s system for registered tennis clubs. You can also book in the free ClubSpark Booker app.</p>
+    </div>
+    <div class="card book-card">
+      <h3>Check court availability</h3>
+      <p>See which courts are free when you want to play, and book in a couple of taps.</p>
+      <a class="btn" data-cs="booking" href="https://clubspark.lta.org.uk/mellorltc/Booking" rel="noopener">Open the booking sheet &rarr;</a>
+      <p class="small" style="margin:12px 0 0">Not a member yet? <a href="#join">Join below</a>, then book straight away.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band wash" id="join" aria-labelledby="join-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Join or renew</p><h2 id="join-h">Tennis membership</h2></div>
+      <a data-cs="membership" href="https://clubspark.lta.org.uk/mellorltc/Membership/Join" rel="noopener">All memberships on ClubSpark &rarr;</a>
+    </div>
+    <p class="lede" style="margin-bottom:22px">Every membership lets you use the courts all day, every day. Choose one and you&rsquo;ll finish joining on ClubSpark, where you pay in full or in six monthly instalments.</p>
+    <div class="grid three" id="memberships"><p class="small">Loading memberships&hellip;</p></div>
+    <p class="small" id="prices-note" style="margin-top:14px"></p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="play-h">
+  <div class="wrap grid three">
+    <div class="card">
+      <p class="eyebrow">Play</p>
+      <h3 id="play-h">Social tennis</h3>
+      <p>Turn up and play on Saturdays at 2pm and on Thursday mornings. Floodlit courts are free to members on Friday evenings from 6.30pm.</p>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Learn</p>
+      <h3>Coaching</h3>
+      <p>Group and one-to-one coaching for adults and juniors from MAB Tennis Coaching.</p>
+      <a class="btn ghost" data-cs="coaching" href="https://clubspark.lta.org.uk/mabtenniscoaching" rel="noopener">Coaching courses &rarr;</a>
+    </div>
+    <div class="card">
+      <p class="eyebrow">Compete</p>
+      <h3>Teams</h3>
+      <p>Men&rsquo;s and ladies&rsquo; teams in the North East Cheshire Tennis League.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="safeguarding" aria-labelledby="safe-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="card safe">
+      <p class="eyebrow">Safeguarding</p>
+      <h3 id="safe-h">Keeping everyone safe at tennis</h3>
+      <p id="safe-body">Mellor Tennis is an LTA registered venue and follows the LTA&rsquo;s safeguarding standards. To see the club&rsquo;s safeguarding policy or speak to its welfare officer, <a href="mailto:mellorsportsclub@hotmail.com?subject=Tennis%20safeguarding">contact the club</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="glance-h" hidden>
   <div class="wrap grid two">
     <div>
       <p class="eyebrow">At a glance</p>
@@ -109,10 +173,34 @@
   </div>
 </footer>
 <script type="module">
-import { loadCalendar, timetableHTML, $ } from '/assets/site.js';
+import { loadCalendar, timetableHTML, esc, safeUrl, $ } from '/assets/site.js';
 import { monthAhead } from '/assets/month-ahead.js';
+const money = (n) => '£' + (Number.isInteger(n) ? n : n.toFixed(2));
+fetch('/data/tennis.json').then((r) => r.json()).then((t) => {
+  const cs = t.clubspark || {};
+  document.querySelectorAll('[data-cs]').forEach((a) => { const u = safeUrl(cs[a.dataset.cs]); if (u) a.href = u; });
+  const list = t.memberships || [];
+  $('#memberships').innerHTML = list.length ? list.map((m) => `<article class="card plan">
+      <p class="eyebrow">${esc(m.season || '')}</p>
+      <h3>${esc(m.name)}</h3>
+      <p class="small">${esc(m.who || '')}</p>
+      <p class="price"><strong>${money(m.full)}</strong> <span>in full</span>${m.monthly ? `<br><span>or ${money(m.monthly)} a month for 6 months</span>` : ''}</p>
+      <p class="small">${esc(m.dates || '')}</p>
+      <a class="btn" href="${esc(safeUrl(m.join) || cs.membership)}" rel="noopener">Join on ClubSpark &rarr;</a>
+    </article>`).join('') : `<p>Membership types and prices are on <a href="${esc(cs.membership)}" rel="noopener">ClubSpark</a>.</p>`;
+  const d = t.pricesChecked ? new Date(t.pricesChecked + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : '';
+  $('#prices-note').innerHTML = (d ? `Prices as shown on ClubSpark on ${esc(d)}. ClubSpark has the final word. ` : '') + esc(t.monthlyNote || '');
+  if (t.welfareOfficer || safeUrl(t.safeguardingUrl)) {
+    $('#safe-body').innerHTML = 'Mellor Tennis is an LTA registered venue and follows the LTA&rsquo;s safeguarding standards.'
+      + (t.welfareOfficer ? ` The club&rsquo;s welfare officer is ${esc(t.welfareOfficer)}.` : '')
+      + (safeUrl(t.safeguardingUrl) ? ` <a href="${esc(t.safeguardingUrl)}" rel="noopener">Read the safeguarding policy</a>.` : '');
+  }
+});
+
 loadCalendar(40).then(({ events }) => {
-  monthAhead($('#soon'), events, { sports: ['tennis'], limit: 5 });
+  const oneOffs = events.filter((e) => e.sport === 'tennis' && !e.regular);
+  if (oneOffs.length) monthAhead($('#soon'), events, { sports: ['tennis'], limit: 5 });
+  else $('#soon').innerHTML = '<p>No tennis matches or events in the next four weeks. The regular sessions are below.</p>';
   $('#week').innerHTML = timetableHTML(events, ['tennis']);
 });
 </script>

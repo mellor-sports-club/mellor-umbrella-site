@@ -91,3 +91,11 @@ See `CONTRIBUTING.md` for how to make a change.
 ## Events and socials
 
 `data/events.json` lists the club's socials (quiz nights, parties, live music). They show on the Events page, in the "Coming up at the club" panel beside the home page headline (the next three), and on the club calendar under "Social & events". Events put in the club's shared Google Calendar appear the same way. The entries there now are examples, marked as such on the page; replace them with real ones.
+
+## Tennis and ClubSpark
+
+The tennis page shows the club's own booking guide and membership options; every booking and payment happens on ClubSpark, the LTA's system. `data/tennis.json` holds the ClubSpark links, each membership's price and its own ClubSpark join link, the date the prices were checked, and (once the tennis section confirms them) the welfare officer and safeguarding policy link. ClubSpark pages cannot be framed inside another site, so the page links out. ClubSpark's booking widget can be added to `tennis.html` once the tennis section creates it; the content security policy in `_headers` then needs ClubSpark's script address.
+
+## Look and feel
+
+The site shares its look with the Mellor Lacrosse site so the two read as one club: black header with a coloured rule, a deep-colour hero band, condensed headings, club pages in the logo's navy and gold, and each sport page in its own colour (lacrosse in the lacrosse site's maroon and red). Colours live at the top of `assets/site.css`.
