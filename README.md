@@ -99,3 +99,7 @@ The tennis page shows the club's own booking guide and membership options; every
 ## Look and feel
 
 The site shares its look with the Mellor Lacrosse site so the two read as one club: black header with a coloured rule, a deep-colour hero band, condensed headings, club pages in the logo's navy and gold, and each sport page in its own colour (lacrosse in the lacrosse site's maroon and red). Colours live at the top of `assets/site.css`.
+
+### Tennis page content
+
+Everything on the tennis page except bookings and payments now comes from `data/tennis.json`: weekly social tennis, coaching, teams, the tennis year, the defibrillator and the club's policies. ClubSpark is only linked for booking courts, joining or renewing, and booking coaching. Tennis dates come straight from the tennis section's public Google Calendar (`data/sources.json`), filtered to tennis club entries; committee meetings are left out.

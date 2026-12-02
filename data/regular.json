@@ -9,10 +9,6 @@
       "title": "Junior badminton coaching", "where": "Sports hall", "note": "Ask the badminton section for times." },
     { "id": "bad-junior-thu", "day": "Thu", "start": "", "when": "Evening", "sport": "badminton", "kind": "session", "junior": true,
       "title": "Junior badminton coaching", "where": "Sports hall", "note": "Ask the badminton section for times." },
-    { "id": "ten-social-thu", "day": "Thu", "start": "", "when": "Morning", "sport": "tennis", "kind": "session",
-      "title": "Social tennis", "where": "Tennis courts", "note": "Turn up and play." },
-    { "id": "ten-social-sat", "day": "Sat", "start": "14:00", "sport": "tennis", "kind": "session",
-      "title": "Social tennis", "where": "Tennis courts", "note": "Turn up and play." },
     { "id": "ten-floodlit-fri", "day": "Fri", "start": "18:30", "sport": "tennis", "kind": "session",
       "title": "Floodlit courts free to members", "where": "Tennis courts", "note": "Juniors have the courts before 6.30pm." }
   ]

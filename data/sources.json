@@ -118,11 +118,17 @@
     },
     {
       "id": "tennis",
-      "name": "Tennis",
-      "url": "",
-      "enabled": false,
+      "name": "Tennis: Mellor Tennis Club calendar",
+      "url": "https://calendar.google.com/calendar/ical/mellortennis%40gmail.com/public/basic.ics",
+      "enabled": true,
       "sport": "tennis",
-      "_how": "If ClubSpark can publish the section's events or sessions as a calendar link (.ics), paste it here and set enabled to true. Until then, tennis dates go in the club calendar with [Tennis] at the start of the title."
+      "_how": "The tennis section's own public Google Calendar (the one on its ClubSpark Club Calendar page). Only entries that look like tennis club events come through (include); committee meetings and anything else are left out, because the calendar also holds the odd private note. Fortnightly socials appear on their dates, not in the weekly timetable.",
+      "link": "https://clubspark.lta.org.uk/mellorltc/ClubCalendar",
+      "include": "tennis|social|final|tournament|\\bagm\\b|presentation|\\bmen'?s\\b|\\bladies\\b|\\bmixed\\b|junior|\\bcup\\b|league|\\b[A-Z][a-z]+ \\d\\s*-|-\\s*(men'?s|ladies|mixed)\\s*\\d",
+      "exclude": "committee",
+      "matchIf": "(men'?s|ladies|mixed|junior)\\s*\\d\\s*-|-\\s*(men'?s|ladies|mixed|junior)\\s*\\d|\\b[A-Z][A-Za-z]+ \\d\\s*-",
+      "sessionIf": "social|cardio|club night|coaching",
+      "eventIf": "xmas|christmas|presentation|\\bagm\\b|final|tournament|party|quiz|bbq|barbecue"
     },
     {
       "id": "cricket",
