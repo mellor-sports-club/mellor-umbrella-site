@@ -1,5 +1,5 @@
 {
-  "_about": "Calendar feeds the What's On page merges. Each is an iCalendar (.ics) address. Set enabled to false to switch one off without deleting it. sport, kind, place and junior are optional: when left out they are worked out from each event's title. redact replaces every title from that feed (used for private bookings, so no hirer's name is ever shown). Weekly or daily repeating entries become regular sessions (the weekly timetable); everything else shows in the month ahead.",
+  "_about": "Calendar feeds the What's On page merges. Each is an iCalendar (.ics) address. Set enabled to false to switch one off without deleting it. sport, kind, place and junior are optional: when left out they are worked out from each event's title. redact replaces every title from that feed (used for private bookings, so no hirer's name is ever shown). Weekly or daily repeating entries become regular sessions (the weekly timetable); everything else shows in the month ahead. include keeps only events whose title matches (for a whole-league feed). when labels events that have a date but no time (for example Evening).",
   "sources": [
     {
       "id": "lax-men",
@@ -132,6 +132,19 @@
       "sport": "cricket",
       "kind": "match",
       "_how": "Play-Cricket has no calendar link. Its fixtures API needs a club officer to sign the ECB's agreement for a key; a small adapter can then turn fixtures into this calendar. Until then, cricket dates go in the club calendar with [Cricket] at the start of the title."
+    },
+    {
+      "id": "bad-stockport",
+      "name": "Badminton: Stockport & District League (Mellor A and B)",
+      "url": "https://stockport-badminton.co.uk/calendars/All/20262027",
+      "sport": "badminton",
+      "kind": "match",
+      "include": "\\bMellor [A-Z]\\b",
+      "when": "Evening",
+      "note": "Stockport & District Badminton League",
+      "enabled": true,
+      "_how": "The league publishes one calendar for every team; include keeps Mellor's matches. The address has the season in it (20262027): change it each September. The feed gives dates but not start times, so matches show as Evening. Rearranged matches may stay on their old date until the league updates the feed.",
+      "link": "https://stockport-badminton.co.uk/results/All/20262027"
     },
     {
       "id": "badminton",

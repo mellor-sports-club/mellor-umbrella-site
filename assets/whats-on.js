@@ -118,10 +118,12 @@ function renderStatus() {
       const bad = lax.filter((s) => !s.ok);
       bits.push(`Lacrosse fixtures from England Lacrosse Fixtures &amp; Results${bad.length ? ` (${bad.length} team${bad.length > 1 ? 's' : ''} not reachable just now)` : ''}.`);
     }
+    const bad = (data.sources || []).find((s) => s.id === 'bad-stockport');
+    if (bad && bad.ok) bits.push('Badminton league matches from the Stockport &amp; District Badminton League; it publishes dates but not start times.');
     for (const s of (data.sources || []).filter((s) => !s.id.startsWith('lax-') && s.id !== 'regular' && !s.ok)) bits.push(`${esc(s.name)} isn&rsquo;t reachable just now.`);
     if (data.generated) bits.push(`Updated ${new Date(data.generated).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })}.`);
   }
-  bits.push('Cricket fixtures, clubhouse events and bookings join the calendar as the club connects them. Where a session shows &ldquo;time to confirm&rdquo;, the section hasn&rsquo;t published a time yet.');
+  bits.push('Cricket fixtures (from April), tennis and clubhouse events, and bookings join the calendar as the club connects them. Where a session shows &ldquo;time to confirm&rdquo;, the section hasn&rsquo;t published a time yet.');
   $('#status').innerHTML = bits.join(' ');
 }
 

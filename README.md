@@ -76,3 +76,14 @@ See `CONTRIBUTING.md` for how to make a change.
 ## Logos
 
 `assets/logos/` holds the club and section logos, copied from the club's own websites (mellorsportsclub.com, December 2026), trimmed and resized. Each section can replace its file with a better original at any time; keep the same file name.
+
+## Where the calendar comes from (December 2026)
+
+| Section | Source | Status |
+| --- | --- | --- |
+| Lacrosse | Team calendars on the Mellor Lacrosse website (from England Lacrosse Fixtures & Results) | Connected |
+| Badminton | Stockport & District Badminton League calendar, filtered to Mellor A and B | Connected. Dates only, no start times. The address carries the season: update it each September |
+| Badminton | Tameside League | Not connected: its calendar link currently returns placeholder entries ("undefined vs undefined") |
+| Cricket | Play-Cricket | Not connected: no calendar link; the fixtures API needs an ECB key requested by a club officer. No fixtures until April |
+| Tennis | ClubSpark; socials on Ticket Tailor | Not connected: neither publishes a calendar link. Ticket Tailor lists no events at present |
+| Club | The club's own Google Calendar | Waiting for the committee to set one up |

@@ -155,6 +155,9 @@ function stripTag(summary) {
   return m ? { tag: m[1].toLowerCase(), title: m[2] } : { tag: null, title: String(summary || '').trim() };
 }
 
+// map links and stray whitespace add nothing on the calendar
+const cleanWhere = (loc) => String(loc || '').replace(/\s*https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+
 export function eventsFromICS(text, source, from, to) {
   const all = parseICS(text);
   // edited single instances of a repeating event replace the date they were moved from
@@ -169,6 +172,7 @@ export function eventsFromICS(text, source, from, to) {
       const day = inst === e ? date : inst.start.date;
       if (day < from || day > to) continue;
       const { tag, title: tagged } = stripTag(inst.summary);
+      if (source.include && !new RegExp(source.include, 'i').test(tagged)) continue;   // e.g. a whole league's feed: keep Mellor's matches
       const tbc = !inst.start.time && /\s*[-–]\s*time (tbc|to be confirmed)\s*$/i.test(tagged);
       const raw = tbc ? tagged.replace(/\s*[-–]\s*time (tbc|to be confirmed)\s*$/i, '') : tagged;
       const cats = [...(inst.categories || []), ...(tag ? [tag] : [])];
@@ -183,10 +187,10 @@ export function eventsFromICS(text, source, from, to) {
         kind: guessKind(raw, source),
         place: source.place || guessPlace(raw, inst.location),
         junior: source.junior === true || isJunior(raw, cats),
-        where: source.redact ? (source.where || '') : (inst.location || source.where || ''),
-        note: source.redact ? '' : (inst.description || '').split('\n')[0].slice(0, 200),
-        url: source.redact ? (source.url || '') : (inst.url || source.url || ''),
-        when: tbc ? 'Time TBC' : '',
+        where: source.redact ? (source.where || '') : cleanWhere(inst.location) || source.where || '',
+        note: source.redact ? '' : (inst.description || '').split('\n')[0].slice(0, 200) || source.note || '',
+        url: source.redact ? (source.link || '') : (inst.url || source.link || ''),   // never the feed address itself
+        when: tbc ? 'Time TBC' : (!inst.start.time && source.when ? source.when : ''),
         regular: source.regular === true || !!(e.rrule && /^(WEEKLY|DAILY)$/i.test(e.rrule.FREQ || '')),
         source: source.id,
       });

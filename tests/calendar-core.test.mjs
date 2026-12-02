@@ -107,3 +107,24 @@ test('weekly repeats are regular sessions; one-offs are not; the timetable lists
   const week = weeklyTimetable([...out, ...reg]);
   assert.deepEqual(week.map((d) => d.map((e) => e.title)), [[], ['Club night'], [], [], [], ['Social tennis'], []]);
 });
+
+test('a whole-league feed keeps only Mellor matches, labels the time and tidies the venue', () => {
+  const ics = [
+    'BEGIN:VCALENDAR', 'VERSION:2.0',
+    'BEGIN:VEVENT', 'UID:1', 'SUMMARY:Mellor A vs Aerospace A', 'DTSTART;VALUE=DATE:20261210', 'DTEND;VALUE=DATE:20261211',
+    'LOCATION:Mellor Sports Club\\, 215 Longhust Lane\\, Mellor SK6 5PN https://go', ' o.gl/maps/kC6bEqsZ4542', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:2', 'SUMMARY:Manor A vs Shell C', 'DTSTART;VALUE=DATE:20261210', 'DTEND;VALUE=DATE:20261211', 'END:VEVENT',
+    'BEGIN:VEVENT', 'UID:3', 'SUMMARY:Disley A vs Mellor B', 'DTSTART;VALUE=DATE:20261211', 'DTEND;VALUE=DATE:20261212',
+    'LOCATION:Disley Amalgamated Sports Club\\, Disley SK12 2DD https://goo.gl/maps/x', 'END:VEVENT',
+    'END:VCALENDAR'].join('\r\n');
+  const src = { id: 'bad', sport: 'badminton', kind: 'match', include: '\\bMellor [A-Z]\\b', when: 'Evening', note: 'Stockport league', link: 'https://example.org/results', url: 'https://example.org/feed.ics' };
+  const evs = eventsFromICS(ics, src, '2026-12-01', '2026-12-31');
+  assert.equal(evs.length, 2);
+  assert.equal(evs[0].when, 'Evening');
+  assert.equal(evs[0].place, 'home');
+  assert.equal(evs[0].where, 'Mellor Sports Club, 215 Longhust Lane, Mellor SK6 5PN');
+  assert.equal(evs[1].place, 'away');
+  assert.equal(evs[1].where, 'Disley Amalgamated Sports Club, Disley SK12 2DD');
+  assert.equal(evs[1].note, 'Stockport league');
+  assert.equal(evs[1].url, 'https://example.org/results');
+});
