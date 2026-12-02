@@ -93,3 +93,17 @@ test('filters: sport, kind, place, juniors and search combine', () => {
   assert.ok(!matches(e, { q: 'cricket' }));
   assert.ok(!matches({ ...e, junior: false }, { junior: true }));
 });
+
+import { weeklyTimetable } from '../assets/calendar-core.js';
+test('weekly repeats are regular sessions; one-offs are not; the timetable lists each session once', () => {
+  const text = ics(
+    ev(['UID:w', 'DTSTART;TZID=Europe/London:20261201T190000', 'RRULE:FREQ=WEEKLY', 'SUMMARY:[Badminton] Club night']),
+    ev(['UID:o', 'DTSTART;TZID=Europe/London:20261205T200000', 'SUMMARY:Quiz night']),
+  );
+  const out = eventsFromICS(text, { id: 'club' }, '2026-12-01', '2026-12-31');
+  assert.ok(out.filter((e) => e.title === 'Club night').every((e) => e.regular));
+  assert.ok(out.filter((e) => e.title === 'Quiz night').every((e) => !e.regular));
+  const reg = eventsFromRegular([{ id: 's', day: 'Sat', start: '14:00', title: 'Social tennis', sport: 'tennis' }], '2026-12-01', '2026-12-31');
+  const week = weeklyTimetable([...out, ...reg]);
+  assert.deepEqual(week.map((d) => d.map((e) => e.title)), [[], ['Club night'], [], [], [], ['Social tennis'], []]);
+});

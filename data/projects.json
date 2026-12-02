@@ -1,0 +1,62 @@
+{
+  "_about": "Keep the club at its best: improvements the club has planned and what each needs. status is planned, underway or done. For money, put an estimate (in pounds) only once there is a real quote, and raised only once the treasurer confirms it; leave them null otherwise. Set examples to false once the committee has replaced these with the real list.",
+  "examples": true,
+  "projects": [
+    {
+      "id": "hall-floor",
+      "title": "Restore the sports hall floor",
+      "area": "Sports hall",
+      "status": "planned",
+      "when": "To be scheduled",
+      "what": "Sand, repair and reseal the sprung wooden floor that badminton and the hall's other users play on.",
+      "why": "A sound, even floor is safer to play on and keeps the hall worth hiring.",
+      "needs": {
+        "time": "Volunteers for working parties to clear and prepare the hall",
+        "materials": ["Floor sealant", "Sanding equipment hire"],
+        "money": { "estimate": null, "raised": null, "note": "Cost to be estimated" }
+      }
+    },
+    {
+      "id": "roof",
+      "title": "Repair the clubhouse roof",
+      "area": "Clubhouse",
+      "status": "planned",
+      "when": "To be scheduled",
+      "what": "Have the roof surveyed, then repair what the survey finds.",
+      "why": "Keeping the building watertight protects everything inside it.",
+      "needs": {
+        "time": "A roofer or surveyor willing to advise or quote",
+        "materials": [],
+        "money": { "estimate": null, "raised": null, "note": "Cost depends on the survey" }
+      }
+    },
+    {
+      "id": "decorate",
+      "title": "Redecorate the lounge and function room",
+      "area": "Clubhouse",
+      "status": "planned",
+      "when": "To be scheduled",
+      "what": "Repaint walls, woodwork and doors in the lounge and the function room.",
+      "why": "A fresh room is nicer for members and makes the function room easier to hire.",
+      "needs": {
+        "time": "Painters and helpers for a few weekend working parties",
+        "materials": ["Paint", "Brushes, rollers and dust sheets"],
+        "money": { "estimate": null, "raised": null, "note": "Mostly materials" }
+      }
+    },
+    {
+      "id": "changing",
+      "title": "Improve the changing rooms and toilets",
+      "area": "Clubhouse",
+      "status": "planned",
+      "when": "To be scheduled",
+      "what": "Bring the changing rooms and toilets up to a standard everyone deserves.",
+      "why": "Every section and every visiting team uses them, and they need investment.",
+      "needs": {
+        "time": "Tradespeople willing to advise or help: plumbers, joiners, tilers",
+        "materials": ["Fittings and fixtures, once a plan is agreed"],
+        "money": { "estimate": null, "raised": null, "note": "Likely to need a grant as well as donations" }
+      }
+    }
+  ]
+}

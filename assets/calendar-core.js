@@ -187,6 +187,7 @@ export function eventsFromICS(text, source, from, to) {
         note: source.redact ? '' : (inst.description || '').split('\n')[0].slice(0, 200),
         url: source.redact ? (source.url || '') : (inst.url || source.url || ''),
         when: tbc ? 'Time TBC' : '',
+        regular: source.regular === true || !!(e.rrule && /^(WEEKLY|DAILY)$/i.test(e.rrule.FREQ || '')),
         source: source.id,
       });
     }
@@ -211,7 +212,7 @@ export function eventsFromRegular(list, from, to) {
         title: r.title, date: d, start: r.start || null, end: r.end || null,
         sport: r.sport || 'club', kind: r.kind || 'session', place: 'home',
         junior: !!r.junior, where: r.where || '', note: r.note || '', url: r.url || '',
-        when: r.when || '', source: 'regular',
+        when: r.when || '', source: 'regular', regular: true,
       });
     }
   }
@@ -233,4 +234,19 @@ export function matches(ev, f) {
     if (!f.q.toLowerCase().split(/\s+/).filter(Boolean).every((w) => hay.includes(w))) return false;
   }
   return true;
+}
+
+// The weekly timetable: each regular session once, Monday to Sunday.
+export function weeklyTimetable(events) {
+  const seen = new Map();
+  for (const e of events) {
+    if (!e.regular) continue;
+    const dow = (new Date(e.date + 'T12:00:00Z').getUTCDay() + 6) % 7;     // Monday = 0
+    const key = `${dow}|${e.start || e.when}|${e.title}|${e.sport}`;
+    if (!seen.has(key)) seen.set(key, { ...e, dow });
+  }
+  const days = [[], [], [], [], [], [], []];
+  for (const e of seen.values()) days[e.dow].push(e);
+  for (const d of days) d.sort((a, b) => (a.start || (a.when === 'Morning' ? '09:00' : a.when === 'Afternoon' ? '13:00' : '18:00')).localeCompare(b.start || (b.when === 'Morning' ? '09:00' : b.when === 'Afternoon' ? '13:00' : '18:00')));
+  return days;
 }

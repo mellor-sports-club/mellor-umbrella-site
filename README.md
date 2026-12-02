@@ -29,11 +29,19 @@ Most changes are a small edit to one file in `data/`. No coding needed.
 
 `functions/api/calendar.js` runs on Cloudflare. It reads every feed in `data/sources.json`, adds the regular sessions, and returns one list. Each feed is kept for 15 minutes. If a feed is down, the rest still show, and the page says which one is missing.
 
-Feeds today:
-- **Lacrosse:** 13 team feeds from the lacrosse site, built from England Lacrosse Fixtures & Results.
-- **Club calendar:** switched off until the club creates a shared Google Calendar. Then paste its public iCal address into `data/sources.json` and set `"enabled": true`. Volunteers add events there; start a title with `[Cricket]`, `[Tennis]`, `[Badminton]`, `[Lacrosse]` or `[Junior]` to file it under that sport.
-- **Clubhouse bookings:** switched off until the booking system is set up. Every title from this feed is replaced with "Function room booked", so no hirer's name is ever shown.
-- **Cricket:** not yet. Play-Cricket's API needs a club officer to sign an agreement with the ECB for a key. Until then, cricket goes in the club calendar.
+How each part of the club feeds the calendar:
+
+| Source | How it gets in | Status |
+|---|---|---|
+| **Lacrosse** | 13 team calendar feeds from the lacrosse site (England Lacrosse Fixtures & Results) | Live |
+| **Tennis** | A ClubSpark calendar link if ClubSpark offers one; otherwise the club calendar with `[Tennis]` | Waiting on the tennis section |
+| **Cricket** | Play-Cricket's fixtures API, which needs a club officer to sign the ECB's agreement for a key; until then the club calendar with `[Cricket]` | Waiting on the cricket section |
+| **Badminton** | A calendar link from the badminton section's own site; until then the club calendar with `[Badminton]` | Waiting on the badminton site |
+| **The club** | The club's shared Google Calendar, kept by committee members and volunteers: club events, socials, working parties, and anything a section can't publish | Waiting for the club to create it |
+| **Clubhouse bookings** | The booking system's calendar feed, with every title replaced by "Function room booked" so no hirer is named | Waiting for a booking system |
+| **Regular sessions** | `data/regular.json`, for sessions no feed covers yet | Live |
+
+**Weekly sessions and one-off events are shown separately.** Anything that repeats weekly (a club night, social tennis) appears once in the "Every week at Mellor" timetable. Everything else (matches, events, socials, bookings) appears in "The month ahead", so the things that change stand out. Tapping a day shows both.
 
 ## Showing What's On on a section's site
 

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keep the club at its best | Mellor Sports Club</title>
+<meta name="description" content="The improvements Mellor Sports Club has planned, and how you can help with your time, materials or money.">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><span class="mark" aria-hidden="true">M</span><span>Mellor Sports Club<small>Longhurst Lane &middot; since 1953</small></span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html" aria-current="page">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero on-navy">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--red-on-navy)">Keep the club at its best</p>
+    <h1>The ground was built by the people<br><span class="accent">who used it. It still is.</span></h1>
+    <p class="lede" style="color:#DCE4F0">Here&rsquo;s what the club has planned, and what each job needs: a few hours of your time, the materials, or the money. Every bit of it helps.</p>
+    <div class="btns"><a class="btn" href="#projects">See what&rsquo;s needed</a></div>
+  </div>
+</section>
+
+<section class="band wash" id="projects" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Planned improvements</p><h2 id="proj-h">What&rsquo;s needed</h2></div>
+      <div class="chips" role="group" aria-label="Show projects that need">
+        <label class="chip plain"><input type="radio" name="need" value="" checked><span>Everything</span></label>
+        <label class="chip plain"><input type="radio" name="need" value="time"><span>Your time</span></label>
+        <label class="chip plain"><input type="radio" name="need" value="materials"><span>Materials</span></label>
+        <label class="chip plain"><input type="radio" name="need" value="money"><span>Money</span></label>
+      </div>
+    </div>
+    <p class="pill warn" id="examples-note" hidden style="margin-bottom:18px;padding:8px 12px;font-size:14px">These are examples to show how this page works. The committee will set the real list.</p>
+    <div class="grid two" id="list"><p class="small">Loading&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="how-h">
+  <div class="wrap grid two">
+    <div>
+      <p class="eyebrow">How to help</p>
+      <h2 id="how-h">Three ways to give</h2>
+      <ul class="facts">
+        <li><strong>Your time.</strong> Working parties, a trade skill, or advice. Tell us what you can do and when.</li>
+        <li><strong>Materials.</strong> Paint, timber, fittings, or the loan of equipment. Tell us what you can offer before buying, so nothing is duplicated.</li>
+        <li><strong>Money.</strong> Mellor Sports Club is a registered Community Amateur Sports Club, so it can claim Gift Aid on donations from UK taxpayers.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Offer help</h3>
+      <p>Email the club with what you can give and which job it&rsquo;s for. Someone will come back to you.</p>
+      <p><a class="btn" id="offer" href="mailto:mellorsportsclub@hotmail.com?subject=Keep%20the%20club%20at%20its%20best">Email the club</a></p>
+      <p class="small">There isn&rsquo;t a way to give money online yet. Email to pledge, and the club will tell you how to pay.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Mellor Sports Club</h3>
+        <p>215 Longhurst Lane, Mellor, Stockport SK6 5PN</p>
+        <p><a data-club-email href="mailto:mellorsportsclub@hotmail.com">mellorsportsclub@hotmail.com</a><br><a data-club-phone href="tel:07541800108">07541 800108</a></p>
+      </div>
+      <div>
+        <h3>Our sports</h3>
+        <ul data-section-links>
+          <li><a href="/lacrosse.html">Lacrosse</a></li><li><a href="/cricket.html">Cricket</a></li>
+          <li><a href="/tennis.html">Tennis</a></li><li><a href="/badminton.html">Badminton</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>The club</h3>
+        <ul>
+          <li><a href="/whats-on.html">What&rsquo;s on</a></li>
+          <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
+          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
+          <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results.</p>
+  </div>
+</footer>
+<script type="module">
+import { config, esc, $ } from '/assets/site.js';
+const STATUS = { planned: 'Planned', underway: 'Under way', done: 'Done, thank you' };
+const pounds = (n) => '&pound;' + Number(n).toLocaleString('en-GB');
+let data = { projects: [] }, email = 'mellorsportsclub@hotmail.com';
+
+function mail(p, kind) {
+  const subject = `Helping with: ${p.title}`;
+  const body = `I'd like to help with "${p.title}".\n\nI can offer (${kind}):\n\nWhen I'm available:\n\nMy name and phone number:\n`;
+  return `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+const needsOf = (p) => { const n = p.needs || {}; return [n.time && 'time', (n.materials || []).length && 'materials', n.money && 'money'].filter(Boolean); };
+function card(p) {
+  const n = p.needs || {}, m = n.money || {};
+  const bar = m.estimate && m.raised != null
+    ? `<div class="raise"><span style="width:${Math.min(100, Math.round(100 * m.raised / m.estimate))}%"></span></div><p class="small">${pounds(m.raised)} of ${pounds(m.estimate)} raised</p>` : '';
+  return `<article class="card project" data-needs="${needsOf(p).join(' ')}">
+    <div class="meta"><span class="pill${p.status === 'done' ? '' : ' warn'}">${esc(STATUS[p.status] || p.status)}</span><span class="small">${esc(p.area)} &middot; ${esc(p.when || '')}</span></div>
+    <h3>${esc(p.title)}</h3>
+    <p>${esc(p.what)}</p>
+    <p class="small">${esc(p.why)}</p>
+    <dl class="needs">
+      ${n.time ? `<dt>Your time</dt><dd>${esc(n.time)}</dd>` : ''}
+      ${(n.materials || []).length ? `<dt>Materials</dt><dd>${n.materials.map(esc).join(', ')}</dd>` : ''}
+      ${n.money ? `<dt>Money</dt><dd>${m.estimate ? 'About ' + pounds(m.estimate) : esc(m.note || 'To be estimated')}</dd>` : ''}
+    </dl>
+    ${bar}
+    ${p.status === 'done' ? '' : `<div class="btns" style="margin-top:10px"><a class="btn" href="${mail(p, 'time, materials or money')}">I can help with this</a></div>`}
+  </article>`;
+}
+function render() {
+  const need = document.querySelector('input[name=need]:checked').value;
+  const list = data.projects.filter((p) => !need || needsOf(p).includes(need));
+  $('#list').innerHTML = list.length ? list.map(card).join('') : '<p class="empty">Nothing needs that just now.</p>';
+}
+document.querySelectorAll('input[name=need]').forEach((r) => r.addEventListener('change', render));
+Promise.all([fetch('/data/projects.json').then((r) => r.json()), config()]).then(([d, c]) => {
+  data = d; email = (c.club && c.club.email) || email;
+  $('#examples-note').hidden = !d.examples;
+  render();
+});
+</script>
+</body>
+</html>

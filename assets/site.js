@@ -1,5 +1,5 @@
 // Shared by every page: menu, club details from data/config.json, and the calendar loader.
-import { eventsFromRegular, sortEvents, londonParts, addDays, SPORTS, PLACES } from './calendar-core.js';
+import { eventsFromRegular, sortEvents, londonParts, addDays, SPORTS, PLACES, weeklyTimetable } from './calendar-core.js';
 
 export const $ = (s, el = document) => el.querySelector(s);
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -105,3 +105,18 @@ config().then((c) => {
     ul.innerHTML = c.sections.map((s) => `<li><a href="/${esc(s.id)}.html">${esc(s.name)}</a></li>`).join('');
   });
 }).catch(() => {});
+
+// "Every week at Mellor": the regular sessions as a Monday-to-Sunday timetable
+const WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+export function timetableHTML(events, sports = []) {
+  const days = weeklyTimetable(events.filter((e) => !sports.length || sports.includes(e.sport)));
+  const todayIdx = (new Date(londonParts().date + 'T12:00:00Z').getUTCDay() + 6) % 7;
+  return `<div class="tt">${days.map((list, i) => `
+    <div class="tt-day${i === todayIdx ? ' today' : ''}">
+      <h3>${WEEKDAYS[i]}${i === todayIdx ? ' <small>today</small>' : ''}</h3>
+      ${list.length ? `<ul>${list.map((e) => `<li class="c-${esc(e.sport)}">
+          <span class="tt-time">${e.start ? clock(e.start) : esc(e.when || 'All day')}</span>
+          <span class="tt-what">${esc(e.title)}</span>
+          <span class="tag c-${esc(e.sport)}">${esc(SPORTS[e.sport] || 'Club')}</span></li>`).join('')}</ul>` : '<p class="small">Nothing regular</p>'}
+    </div>`).join('')}</div>`;
+}

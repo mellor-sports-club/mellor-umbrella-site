@@ -15,7 +15,7 @@
   <div class="wrap">
     <a class="brand" href="/"><span class="mark" aria-hidden="true">M</span><span>Mellor Sports Club<small>Longhurst Lane &middot; since 1953</small></span></a>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+    <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
   </div>
 </header>
 <main id="main">
@@ -55,10 +55,30 @@
 <section class="band wash" aria-labelledby="soon-h">
   <div class="wrap">
     <div class="section-head">
-      <div><p class="eyebrow">What&rsquo;s on at Mellor</p><h2 id="soon-h">The month ahead</h2></div>
+      <div><p class="eyebrow">What&rsquo;s on at Mellor</p><h2 id="soon-h">The month ahead</h2><p class="small" style="margin:6px 0 0">Matches, events and socials. Tap a day for everything on.</p></div>
       <a href="/whats-on.html">The full calendar &rarr;</a>
     </div>
     <div id="ahead"><p class="small">Loading the club calendar&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="week-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Turn up and play</p><h2 id="week-h">Every week at Mellor</h2></div>
+      <p class="small" style="max-width:44ch;margin:0">The regular sessions. Times the sections haven&rsquo;t published yet show when in the day they run.</p>
+    </div>
+    <div id="week"><p class="small">Loading&hellip;</p></div>
+  </div>
+</section>
+
+<section class="band navy on-navy" aria-labelledby="keep-h">
+  <div class="wrap">
+    <div class="section-head">
+      <div><p class="eyebrow">Keep the club at its best</p><h2 id="keep-h" style="color:#fff">Jobs that need a hand</h2></div>
+      <a href="/keep-the-club.html" style="color:#fff">Everything that&rsquo;s planned &rarr;</a>
+    </div>
+    <div class="grid four" id="keep"></div>
   </div>
 </section>
 
@@ -104,6 +124,7 @@
         <ul>
           <li><a href="/whats-on.html">What&rsquo;s on</a></li>
           <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
           <li><a href="/mellor-2035.html">Mellor 2035</a></li>
           <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
         </ul>
@@ -113,7 +134,7 @@
   </div>
 </footer>
 <script type="module">
-import { config, loadCalendar, agendaHTML, esc, safeUrl, $ } from '/assets/site.js';
+import { config, loadCalendar, esc, safeUrl, timetableHTML, $ } from '/assets/site.js';
 import { monthAhead } from '/assets/month-ahead.js';
 
 config().then((c) => {
@@ -129,7 +150,15 @@ config().then((c) => {
     </article>`).join('');
 });
 
-loadCalendar(40).then(({ events }) => monthAhead($('#ahead'), events));
+fetch('/data/projects.json').then((r) => r.json()).then((d) => {
+  const open = d.projects.filter((p) => p.status !== 'done').slice(0, 4);
+  $('#keep').innerHTML = open.map((p) => `<a class="card keep-card" href="/keep-the-club.html#projects">
+    <span class="small">${esc(p.area)}</span><h3>${esc(p.title)}</h3>
+    <span class="small">Needs: ${[p.needs.time && 'time', (p.needs.materials || []).length && 'materials', p.needs.money && 'money'].filter(Boolean).join(', ')}</span></a>`).join('')
+    + (d.examples ? '<p class="small" style="color:#B9C6DA;grid-column:1/-1">Examples to show how this works. The committee will set the real list.</p>' : '');
+}).catch(() => {});
+
+loadCalendar(40).then(({ events }) => { monthAhead($('#ahead'), events); $('#week').innerHTML = timetableHTML(events); });
 </script>
 </body>
 </html>
