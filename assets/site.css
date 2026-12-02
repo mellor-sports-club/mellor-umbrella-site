@@ -265,3 +265,23 @@ p { margin: 0 0 1em; }
 .keep-card h3 { margin: 0; }
 @media (max-width: 860px) { .nav a { font-size: 17px; } }
 @media (min-width: 861px) and (max-width: 1100px) { .nav a { padding: 9px 8px; font-size: 15px; } }
+
+/* Mellor 100 Club */
+.lotto-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 40px; align-items: center; }
+@media (max-width: 860px) { .lotto-hero { grid-template-columns: 1fr; } }
+.ball-card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 24px; }
+.balls { display: flex; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+.balls span { width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; font: 700 24px var(--head); color: var(--navy);
+  background: radial-gradient(circle at 35% 30%, #fff 0 18%, #FFD9D7 19% 100%); box-shadow: inset -4px -6px 10px rgba(0,0,0,.15); }
+.balls span:nth-child(2) { background: radial-gradient(circle at 35% 30%, #fff 0 18%, #F5E7B5 19% 100%); }
+.balls span:nth-child(3) { background: radial-gradient(circle at 35% 30%, #fff 0 18%, #CFE6D6 19% 100%); }
+.balls span:nth-child(4) { background: radial-gradient(circle at 35% 30%, #fff 0 18%, #DCD3EE 19% 100%); }
+.ball-card .big { font: 700 46px/1 var(--head); color: #fff; margin: 0; }
+.ball-card .big span { font: 500 16px var(--body); color: #DCE4F0; }
+@media (prefers-reduced-motion: no-preference) { .balls span { animation: bob 3.2s ease-in-out infinite; } .balls span:nth-child(2) { animation-delay: .4s; } .balls span:nth-child(3) { animation-delay: .8s; } .balls span:nth-child(4) { animation-delay: 1.2s; } }
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.lotto-band { background: #FFF6F5; padding-block: 36px; }
+.lotto-strip { display: grid; grid-template-columns: auto 1fr auto; gap: 28px; align-items: center; }
+.lotto-strip h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); }
+.lotto-strip .balls { margin: 0; }
+@media (max-width: 760px) { .lotto-strip { grid-template-columns: 1fr; gap: 14px; } }
