@@ -15,11 +15,15 @@
   /* club navy and gold, sampled from the club logo */
   --navy: #00244A; --navy-2: #0B3360; --gold: #FCC200; --gold-ink: #00244A; --steel: #2B5672; --steel-soft: #E6EDF2; --red-on-navy: #FF7A73;
   /* section colours: tags and dots, and darker hero bands */
-  --lacrosse: #CC0A0A; --cricket: #2E6B3F; --tennis: #1F7A6C; --badminton: #5B3F8C; --club: #2B5672;
-  --hero-club: #00244A; --hero-lacrosse: #6E0C0C; --hero-cricket: #1D4A2A; --hero-tennis: #0E4D45; --hero-badminton: #3B2466;
+  --lacrosse: #CC0A0A; --cricket: #2E6B3F; --tennis: #02553A; --badminton: #5B3F8C; --club: #2B5672;
+  --hero-club: #00244A; --hero-lacrosse: #6E0C0C; --hero-cricket: #1D4A2A; --hero-tennis: #02553A;
+  /* tennis club logo: green #02553A and tennis-ball yellow #D6E04C */
+  --tennis-ball: #D6E04C; --hero-badminton: #3B2466;
   /* club pages: navy for actions and links, gold as the signal colour (header rule, current page, highlights).
      sport pages swap both for the section's own colour (see body.s-*). */
   --hero: var(--hero-club); --accent: var(--navy); --signal: var(--gold); --signal-ink: var(--gold-ink);
+  /* the bright call-to-action colour: club gold, or a section's own (tennis-ball yellow on the tennis page) */
+  --cta: var(--yellow); --cta-ink: var(--on-yellow);
   --radius: 4px; --wrap: 1120px;
   --head: 'Barlow Condensed', 'Arial Narrow', system-ui, sans-serif;
   --body: Barlow, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -50,8 +54,8 @@ p { margin: 0 0 1em; }
 .btn:hover { filter: brightness(.9); color: #fff; }
 .btn.ghost { background: transparent; color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .btn.ghost:hover { background: var(--accent); color: #fff; filter: none; }
-.btn.yellow, .hero .btn:not(.ghost) { background: var(--yellow); color: var(--on-yellow); }
-.btn.yellow:hover, .hero .btn:not(.ghost):hover { background: #F2C842; color: var(--on-yellow); filter: none; }
+.btn.yellow, .hero .btn:not(.ghost) { background: var(--cta); color: var(--cta-ink); }
+.btn.yellow:hover, .hero .btn:not(.ghost):hover { background: var(--cta); color: var(--cta-ink); filter: brightness(1.06); }
 .on-navy .btn.ghost, .hero .btn.ghost { color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.75); }
 .on-navy .btn.ghost:hover, .hero .btn.ghost:hover { background: #fff; color: var(--ink); }
 .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
@@ -62,7 +66,7 @@ p { margin: 0 0 1em; }
 .hero .wrap { padding-block: 40px 46px; position: relative; z-index: 1; }
 .hero p { color: rgba(255,255,255,.84); }
 .hero .lede { font-size: 18px; max-width: 52ch; }
-.hero .accent { color: var(--yellow); }
+.hero .accent { color: var(--cta); }
 .hero .ground { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 170px; opacity: .22; pointer-events: none; }
 @media (max-width: 700px) { .hero .ground { display: none; } .hero .wrap { padding-block: 44px 52px; } }
 
@@ -221,7 +225,7 @@ p { margin: 0 0 1em; }
 .tt { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: #fff; }
 .tt-day { padding: 12px 10px; border-right: 1px solid var(--rule); min-width: 0; }
 .tt-day:last-child { border-right: 0; }
-.tt-day.today { background: #FFF7F6; }
+.tt-day.today { background: color-mix(in srgb, var(--signal) 12%, #fff); }
 .tt-day h3 { font-size: 18px; margin-bottom: 8px; }
 .tt-day h3 small { font: 600 11px var(--body); color: var(--accent); text-transform: uppercase; letter-spacing: .08em; }
 .tt-day ul { list-style: none; padding: 0; margin: 0; }
@@ -367,7 +371,10 @@ a.social:hover, a.social:focus-visible { background: var(--wash); }
 /* ---------- One-club family: per-section colours ---------- */
 body.s-lacrosse { --hero: var(--hero-lacrosse); --accent: var(--red); --signal: var(--red-bright); --signal-ink: #fff; }
 body.s-cricket { --hero: var(--hero-cricket); --accent: var(--cricket); --signal: var(--cricket); --signal-ink: #fff; }
-body.s-tennis { --hero: var(--hero-tennis); --accent: var(--tennis); --signal: var(--tennis); --signal-ink: #fff; }
+body.s-tennis { --hero: var(--hero-tennis); --accent: var(--tennis); --signal: var(--tennis-ball); --signal-ink: var(--tennis); --cta: var(--tennis-ball); --cta-ink: var(--tennis); }
+body.s-tennis .sport-logo { background: #fff; }
+body.s-tennis .book-card { border-top-color: var(--tennis-ball); }
+body.s-tennis .plan .eyebrow { color: var(--tennis); }
 body.s-badminton { --hero: var(--hero-badminton); --accent: var(--badminton); --signal: var(--badminton); --signal-ink: #fff; }
 .hero { border-bottom: 0; }
 .stats { background: var(--hero); color: #fff; padding: 26px 0; }
@@ -404,8 +411,8 @@ body.s-badminton { --hero: var(--hero-badminton); --accent: var(--badminton); --
 .nav a { color: #F1ECEC; text-decoration: none; padding: 8px 11px; border-radius: 6px; font: 700 12.5px/1.2 var(--body); letter-spacing: .06em; text-transform: uppercase; display: flex; align-items: center; min-height: 36px; }
 .nav a:hover { background: rgba(255,255,255,.09); color: #fff; }
 .nav a[aria-current="page"] { background: var(--signal); color: var(--signal-ink); }
-.hdr-cta { background: var(--gold); color: var(--gold-ink); text-decoration: none; font: 700 13px/1 var(--body); padding: 11px 14px; border-radius: 6px; white-space: nowrap; }
-.hdr-cta:hover { background: #FFD43B; color: var(--gold-ink); }
+.hdr-cta { background: var(--cta); color: var(--cta-ink); text-decoration: none; font: 700 13px/1 var(--body); padding: 11px 14px; border-radius: 6px; white-space: nowrap; }
+.hdr-cta:hover { background: var(--cta); color: var(--cta-ink); filter: brightness(1.06); }
 @media (max-width: 1100px) { .nav { order: 3; width: 100%; } }
 
 .foot { background: var(--hero); color: rgba(255,255,255,.78); padding-block: 34px 26px; font-size: 14px; border-top: 3px solid var(--signal); }
