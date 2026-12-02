@@ -443,3 +443,7 @@ body.s-badminton { --hero: var(--hero-badminton); --accent: var(--badminton); --
 .hero::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 190px; background: url(scene.svg) center bottom / cover no-repeat; opacity: .16; pointer-events: none; }
 @media (max-width: 760px) { .hero::before { height: 120px; opacity: .14; } }
 .sport-head { margin-bottom: 14px; }
+
+/* tennis: policy list in two columns */
+.policies { columns: 2 220px; column-gap: 28px; margin: 0; padding-left: 20px; }
+.policies li { margin-bottom: 6px; break-inside: avoid; }

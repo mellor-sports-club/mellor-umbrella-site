@@ -1,10 +1,11 @@
 {
-  "_about": "The tennis page's details. ClubSpark (the LTA's system) handles every booking and payment: this file only says what to show and where to send people. Leave a value as null until the tennis section confirms it; the page then shows a plain link to ClubSpark instead. Prices are copied by hand from ClubSpark, so update pricesChecked whenever you change them.",
+  "_about": "The tennis page's details. ClubSpark (the LTA's system) handles every booking and payment: this file only says what to show and where to send people. Leave a value as null until the tennis section confirms it; the page then shows a plain link to ClubSpark instead. Prices are copied by hand from ClubSpark, so update pricesChecked whenever you change them. Everything else on the tennis page (teams, coaching, the club year, policies) comes from this file, so the tennis section can keep it up to date without ClubSpark.",
   "clubspark": {
     "home": "https://clubspark.lta.org.uk/mellorltc",
     "booking": "https://clubspark.lta.org.uk/mellorltc/Booking",
     "membership": "https://clubspark.lta.org.uk/mellorltc/Membership/Join",
-    "coaching": "https://clubspark.lta.org.uk/mabtenniscoaching"
+    "coaching": "https://clubspark.lta.org.uk/mabtenniscoaching",
+    "calendar": "https://clubspark.lta.org.uk/mellorltc/ClubCalendar"
   },
   "memberships": [
     {
@@ -64,7 +65,134 @@
   ],
   "pricesChecked": "2026-12-02",
   "welfareOfficer": null,
-  "safeguardingUrl": null,
+  "safeguardingUrl": "https://drive.google.com/file/d/1E3UVg8D9itYD4ZYdvMZwLbEX0pL-eiQ5/view",
   "bookingWidget": "Not set up yet. When the tennis section creates ClubSpark's booking widget (Booking > Settings > Create widgets), the widget code is added to tennis.html by hand and the site's content security policy is widened for ClubSpark's script.",
-  "monthlyNote": "Monthly means six monthly payments by Direct Debit (GoCardless). It is set up as a one-off and does not renew by itself."
+  "monthlyNote": "Monthly means six monthly payments by Direct Debit (GoCardless). It is set up as a one-off and does not renew by itself.",
+  "social": [
+    {
+      "day": "Monday",
+      "time": "9am",
+      "what": "Cardio tennis"
+    },
+    {
+      "day": "Tuesday",
+      "time": "9.30am",
+      "what": "Ladies' social tennis"
+    },
+    {
+      "day": "Thursday",
+      "time": "9.30am",
+      "what": "Mixed social tennis"
+    },
+    {
+      "day": "Saturday",
+      "time": "2pm, every other week",
+      "what": "Mixed social tennis"
+    },
+    {
+      "day": "Friday",
+      "time": "from 6.30pm",
+      "what": "Floodlit courts free to members (juniors on court before 6.30pm)"
+    }
+  ],
+  "teams": [
+    {
+      "league": "North East Cheshire Tennis League",
+      "season": "Summer",
+      "teams": "Three men's and three ladies' teams",
+      "url": "https://necltl.org/"
+    },
+    {
+      "league": "East Cheshire Winter League",
+      "season": "Winter",
+      "teams": "Two mixed teams",
+      "url": "https://cheshiretennis.co.uk/"
+    },
+    {
+      "league": "South West Manchester Tennis League",
+      "season": "Summer",
+      "teams": "One team, entered from summer 2026",
+      "url": "https://southwestmanchestertennis.net/"
+    }
+  ],
+  "teamsContact": "Want to play for a team? Ask the match secretary through the club.",
+  "coaching": {
+    "coach": "Mark Beaver",
+    "role": "Head coach",
+    "about": "A former Cheshire junior with 30 years of coaching, 16 of them as a head coach. He is also head coach at Brabyns and Woodside, and was an LTA Development award finalist in 2020 and 2023 and winner in 2021.",
+    "offer": "Group coaching for adults and juniors, holiday camps and one-to-one lessons.",
+    "rate": "One-to-one lessons £30 an hour",
+    "rateChecked": "2026-12-02"
+  },
+  "clubYear": [
+    {
+      "when": "July",
+      "what": "Club championships finals: singles and mixed doubles"
+    },
+    {
+      "when": "September",
+      "what": "Annual general meeting"
+    },
+    {
+      "when": "November",
+      "what": "Presentation evening"
+    },
+    {
+      "when": "December",
+      "what": "Christmas mixed social, with mulled wine and mince pies"
+    }
+  ],
+  "policies": [
+    {
+      "name": "Safeguarding policy",
+      "url": "https://drive.google.com/file/d/1E3UVg8D9itYD4ZYdvMZwLbEX0pL-eiQ5/view"
+    },
+    {
+      "name": "LTA safeguarding children policy",
+      "url": "https://drive.google.com/file/d/1bml4lbaDRmhI_vs2E4ka3PZ-D430uo0y/view"
+    },
+    {
+      "name": "LTA safeguarding adults policy",
+      "url": "https://drive.google.com/file/d/1GobX2o6SOJvWsBTXGH4Prtwlwjohh0Bb/view"
+    },
+    {
+      "name": "Club rules",
+      "url": "https://drive.google.com/file/d/1JnacAkR5FyW6UyJPmCUkdWZb32kDloTe/view"
+    },
+    {
+      "name": "Code of conduct",
+      "url": "https://drive.google.com/file/d/10a1pH-lME2Gm3HxFmvkh5zfie2q5J2-j/view"
+    },
+    {
+      "name": "Diversity and inclusion policy",
+      "url": "https://drive.google.com/file/d/1k9rxPqAe-at2QQND1WzIDEc1IBzmL51T/view"
+    },
+    {
+      "name": "Whistleblowing policy",
+      "url": "https://drive.google.com/file/d/13kzyLWfLz4VB2sC1BMLI-k9w8e7J_wcl/view"
+    },
+    {
+      "name": "Privacy policy",
+      "url": "https://drive.google.com/file/d/11aH4qaTWubO3CSUfkGXTDPvMmzBYYEkl/view"
+    },
+    {
+      "name": "Changing room policy",
+      "url": "https://drive.google.com/file/d/1aP12lajebvonx42APxjUFCWOXX_6vB4p/view"
+    },
+    {
+      "name": "Incident and accident form",
+      "url": "https://drive.google.com/file/d/1h4BL6d7sSmHnYKob_143x6kYJ9KdqIYM/view"
+    }
+  ],
+  "ltaConcernUrl": "https://safeguardingconcern.lta.org.uk/",
+  "_welfareOfficer": "The tennis section has two welfare officers, named on ClubSpark's contact page. Add their names here (not phone numbers) once the section agrees they can appear on the club site.",
+  "defibrillator": {
+    "where": "In the box on the wall by the side entrance to the clubhouse",
+    "code": "C159X",
+    "steps": [
+      "Dial 999 first",
+      "Unzip the cover and take the defibrillator to the patient. Scissors and a face shield are in the cover's pocket.",
+      "Switch it on and follow the spoken prompts. Stand clear when it tells you to."
+    ]
+  }
 }

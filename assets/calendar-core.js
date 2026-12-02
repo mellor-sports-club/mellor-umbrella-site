@@ -131,6 +131,10 @@ function occurrences(ev, from, to) {
 // ── turning a calendar entry into a club event
 function guessKind(title, source) {
   if (source.kind) return source.kind;
+  // a feed can say how to read its own titles, e.g. tennis "Ladies 1 - Macclesfield 2" is a match
+  if (source.matchIf && new RegExp(source.matchIf, 'i').test(title)) return 'match';
+  if (source.eventIf && new RegExp(source.eventIf, 'i').test(title)) return 'event';
+  if (source.sessionIf && new RegExp(source.sessionIf, 'i').test(title)) return 'session';
   const t = title.toLowerCase();
   if (/\bv\.? |\bvs\.? |\bfixture|\bleague\b|\bcup\b/.test(t)) return 'match';
   if (/training|coaching|session|club night|nets|practice|social tennis|junior/.test(t)) return 'session';
@@ -174,6 +178,7 @@ export function eventsFromICS(text, source, from, to) {
       if (day < from || day > to) continue;
       const { tag, title: tagged } = stripTag(inst.summary);
       if (source.include && !new RegExp(source.include, 'i').test(tagged)) continue;   // e.g. a whole league's feed: keep Mellor's matches
+      if (source.exclude && new RegExp(source.exclude, 'i').test(tagged)) continue;    // e.g. committee meetings in a section's calendar
       const tbc = !inst.start.time && /\s*[-–]\s*time (tbc|to be confirmed)\s*$/i.test(tagged);
       const raw = tbc ? tagged.replace(/\s*[-–]\s*time (tbc|to be confirmed)\s*$/i, '') : tagged;
       const cats = [...(inst.categories || []), ...(tag ? [tag] : [])];
@@ -192,7 +197,7 @@ export function eventsFromICS(text, source, from, to) {
         note: source.redact ? '' : (inst.description || '').split('\n')[0].slice(0, 200) || source.note || '',
         url: source.redact ? (source.link || '') : (inst.url || source.link || ''),   // never the feed address itself
         when: tbc ? 'Time TBC' : (!inst.start.time && source.when ? source.when : ''),
-        regular: source.regular === true || !!(e.rrule && /^(WEEKLY|DAILY)$/i.test(e.rrule.FREQ || '')),
+        regular: source.regular === true || !!(e.rrule && /^(WEEKLY|DAILY)$/i.test(e.rrule.FREQ || '') && (+e.rrule.INTERVAL || 1) === 1),   // fortnightly is not 'every week'
         source: source.id,
       });
     }
