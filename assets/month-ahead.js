@@ -15,6 +15,8 @@ export function monthAhead(host, events, opts = {}) {
   const fixed = opts.sports || [];               // a sport page fixes its sport; no chips then
   const chips = !fixed.length && opts.chips !== false;
   const state = { sports: [], day: '' };
+  const limit = opts.limit || 0;                 // on the home and sport pages, keep the day list short
+  const moreBase = opts.moreHref || '/whats-on.html?view=list';
   const today = londonParts().date;
   const start = addDays(today, -((new Date(today + 'T12:00:00Z').getUTCDay() + 6) % 7));   // Monday this week
   const end = addDays(start, WEEKS * 7 - 1);
@@ -48,6 +50,8 @@ export function monthAhead(host, events, opts = {}) {
         <span class="n">${+d.slice(8)}${d.slice(8) === '01' || i === 0 ? ' <small>' + esc(short(d).split(' ')[1]) + '</small>' : ''}</span>${dots}${more}</button>`;
     }
     const sel = byDay.get(state.day) || [];
+    const s = fixed.length ? fixed : state.sports;
+    const moreHref = moreBase + (s.length === 1 ? '&sport=' + encodeURIComponent(s[0]) : '');
     const selReg = regByDay.get(state.day) || [];
     el.innerHTML = `
       ${chips ? `<div class="chips ma-chips" role="group" aria-label="Show sports">${Object.entries(SPORTS).map(([v, l]) =>
@@ -56,7 +60,8 @@ export function monthAhead(host, events, opts = {}) {
       <div class="month ma-grid">${cells}</div>
       <div class="ma-day" aria-live="polite">
         <h3>${esc(longDay(state.day))}</h3>
-        ${sel.length ? `<ul class="agenda">${agendaHTML(sel).replace(/<li class="day">[\s\S]*?<\/li>/, '')}</ul>` : '<p class="small">No matches or events this day.</p>'}
+        ${sel.length ? `<ul class="agenda">${agendaHTML(limit ? sel.slice(0, limit) : sel).replace(/<li class="day">[\s\S]*?<\/li>/, '')}</ul>` : '<p class="small">No matches or events this day.</p>'}
+        ${limit && sel.length > limit ? `<p class="ma-more"><a href="${esc(moreHref)}">${sel.length - limit} more on ${esc(longDay(state.day))} &rarr;</a></p>` : ''}
         ${selReg.length ? `<p class="ma-also">Every week: ${selReg.map((e) => `<span class="tag c-${esc(e.sport)}">${esc(e.title)}${e.start ? ' ' + esc(clock(e.start)) : e.when ? ' (' + esc(e.when.toLowerCase()) + ')' : ''}</span>`).join(' ')}</p>` : ''}
       </div>`;
   }

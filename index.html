@@ -33,6 +33,20 @@
   </div>
 </section>
 
+<section class="quick" aria-labelledby="quick-h">
+  <div class="wrap">
+    <h2 id="quick-h" class="quick-h">What are you looking for?</h2>
+    <ul class="tasks">
+      <li data-consult-open hidden><a class="task hot" data-consult-link href="https://mellor2035.vercel.app/" rel="noopener"><strong>Have your say on Mellor 2035</strong><span data-consult-days>The consultation is open</span></a></li>
+      <li><a class="task" href="/whats-on.html"><strong>Fixtures and what&rsquo;s on</strong><span>Every match and event, in one calendar</span></a></li>
+      <li><a class="task" href="#sports"><strong>Play or join a section</strong><span>Lacrosse, cricket, tennis, badminton</span></a></li>
+      <li><a class="task" data-courts-link href="https://clubspark.lta.org.uk/mellorltc/Booking" rel="noopener"><strong>Book a tennis court</strong><span>Members, on ClubSpark</span></a></li>
+      <li><a class="task" href="/clubhouse.html#book"><strong>Hire the function room</strong><span>Parties, wakes, meetings, classes</span></a></li>
+      <li><a class="task" href="/keep-the-club.html"><strong>Help the club</strong><span>Time, materials or money</span></a></li>
+    </ul>
+  </div>
+</section>
+
 <section class="band" id="sports" aria-labelledby="sports-h">
   <div class="wrap">
     <div class="section-head">
@@ -146,19 +160,24 @@
   </div>
 </footer>
 <script type="module">
-import { config, loadCalendar, esc, safeUrl, timetableHTML, $ } from '/assets/site.js';
+import { config, loadCalendar, esc, safeUrl, timetableHTML, daysLeft, $ } from '/assets/site.js';
 import { monthAhead } from '/assets/month-ahead.js';
 
 config().then((c) => {
+  const courts = c.booking && safeUrl(c.booking.courtsUrl);
+  if (courts) document.querySelectorAll('[data-courts-link]').forEach((a) => { a.href = c.booking.courtsUrl; });
+  const k = c.consultation;
+  if (k) { const left = daysLeft(k.closes); document.querySelectorAll('[data-consult-days]').forEach((el) => {
+    el.textContent = left > 1 ? `Open until ${k.closesText}: ${left} days left` : left === 1 ? 'Closes tomorrow' : left === 0 ? 'Closes today' : ''; }); }
   $('#sport-cards').innerHTML = c.sections.map((s) => `
     <article class="card sport c-${esc(s.id)}">
       ${s.logo ? `<img class="sport-badge" src="${esc(s.logo)}" alt="" loading="lazy">` : ''}
       <div class="since">${s.since ? 'Since ' + esc(s.since) : '&nbsp;'}</div>
-      <h3>${esc(s.name)}</h3>
-      <p>${esc(s.line)}</p>
+      <h3><a class="stretch" href="/${esc(s.id)}.html">${esc(s.name)}</a></h3>
+      <p class="sport-line">${esc(s.line)}</p>
       ${s.notice ? `<p class="card-notice">${esc(s.notice)}</p>` : ''}
       <div class="links">
-        <a href="/${esc(s.id)}.html">${esc(s.name)} at Mellor &rarr;</a>
+        <a href="/${esc(s.id)}.html" tabindex="-1" aria-hidden="true" class="sport-more">${esc(s.name)} at Mellor &rarr;</a>
         ${safeUrl(s.url) ? `<a href="${esc(s.url)}" rel="noopener">${esc(s.cta)}</a>` : ''}
       </div>
     </article>`).join('');
@@ -172,7 +191,7 @@ fetch('/data/projects.json').then((r) => r.json()).then((d) => {
     + (d.examples ? '<p class="small" style="color:#B9C6DA;grid-column:1/-1">Examples to show how this works. The committee will set the real list.</p>' : '');
 }).catch(() => {});
 
-loadCalendar(40).then(({ events }) => { monthAhead($('#ahead'), events); $('#week').innerHTML = timetableHTML(events); });
+loadCalendar(40).then(({ events }) => { monthAhead($('#ahead'), events, { limit: 4 }); $('#week').innerHTML = timetableHTML(events); });
 </script>
 </body>
 </html>

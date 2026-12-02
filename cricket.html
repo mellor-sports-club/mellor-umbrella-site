@@ -112,7 +112,7 @@
 import { loadCalendar, timetableHTML, $ } from '/assets/site.js';
 import { monthAhead } from '/assets/month-ahead.js';
 loadCalendar(40).then(({ events }) => {
-  monthAhead($('#soon'), events, { sports: ['cricket'] });
+  monthAhead($('#soon'), events, { sports: ['cricket'], limit: 5 });
   $('#week').innerHTML = timetableHTML(events, ['cricket']);
 });
 </script>

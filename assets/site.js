@@ -47,7 +47,22 @@ export function clock(t) {
   return m ? `${h}.${String(m).padStart(2, '0')}${ap}` : `${h}${ap}`;
 }
 
+// Feed notes repeat the source on every row and often repeat the title; keep only what adds something.
+export function tidyNote(ev) {
+  let n = (ev.note || '').replace(/\s*From England Lacrosse Fixtures[^.]*\.?/i, '').replace(/\s*\(League Republic\)\.?/i, '').trim().replace(/\.$/, '');
+  if (n && ev.title.toLowerCase().includes(n.toLowerCase())) n = '';
+  return n;
+}
+// At the club itself, the full address adds nothing: say "At Mellor" and keep any pitch.
+export function tidyWhere(ev) {
+  const w = ev.where || '';
+  if (/^Mellor Sports Club/i.test(w)) { const pitch = w.match(/\(([^)]+)\)\s*$/); return { home: true, text: pitch ? pitch[1] : '' }; }
+  return { home: false, text: w };
+}
+
 export function eventHTML(ev) {
+  const where = tidyWhere(ev);
+  const note = tidyNote(ev);
   const time = ev.start
     ? `${clock(ev.start)}${ev.end ? `<small>to ${clock(ev.end)}</small>` : ''}`
     : `${esc(ev.when || 'All day')}${ev.when && ev.source === 'regular' ? '<small>time to confirm</small>' : ''}`;
@@ -58,11 +73,11 @@ export function eventHTML(ev) {
       <div class="what">${title}</div>
       <div class="meta">
         <span class="tag c-${esc(ev.sport)}">${esc(SPORTS[ev.sport] || 'Club')}</span>
-        ${ev.place === 'away' ? `<span class="pill">${PLACES.away}</span>` : ''}
+        ${ev.place === 'away' ? `<span class="pill">${PLACES.away}</span>` : (where.home && !ev.regular ? `<span class="pill home">${PLACES.home}</span>` : '')}
         ${ev.junior ? '<span class="pill">Juniors</span>' : ''}
-        ${ev.where ? `<span>${esc(ev.where)}</span>` : ''}
+        ${where.text ? `<span>${esc(where.text)}</span>` : ''}
       </div>
-      ${ev.note ? `<div class="note">${esc(ev.note)}</div>` : ''}
+      ${note ? `<div class="note">${esc(note)}</div>` : ''}
     </div>
   </li>`;
 }
