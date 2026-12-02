@@ -3,6 +3,26 @@
   "examples": true,
   "projects": [
     {
+      "id": "kitchen",
+      "title": "Put in a new kitchen",
+      "area": "Clubhouse",
+      "status": "planned",
+      "when": "To be scheduled",
+      "what": "Replace the clubhouse kitchen: units, worktops, appliances and services.",
+      "why": "The kitchen serves club events, match teas and every function room hire, so a good one helps the club earn its keep.",
+      "needs": {
+        "time": "Volunteers to help strip out the old kitchen, and tradespeople willing to advise or help: kitchen fitters, plumbers, electricians",
+        "materials": [
+          "Units, worktops and appliances, once a design is agreed"
+        ],
+        "money": {
+          "estimate": null,
+          "raised": null,
+          "note": "Cost to be estimated; may suit a grant as well as donations"
+        }
+      }
+    },
+    {
       "id": "hall-floor",
       "title": "Restore the sports hall floor",
       "area": "Sports hall",
@@ -12,8 +32,15 @@
       "why": "A sound, even floor is safer to play on and keeps the hall worth hiring.",
       "needs": {
         "time": "Volunteers for working parties to clear and prepare the hall",
-        "materials": ["Floor sealant", "Sanding equipment hire"],
-        "money": { "estimate": null, "raised": null, "note": "Cost to be estimated" }
+        "materials": [
+          "Floor sealant",
+          "Sanding equipment hire"
+        ],
+        "money": {
+          "estimate": null,
+          "raised": null,
+          "note": "Cost to be estimated"
+        }
       }
     },
     {
@@ -27,7 +54,11 @@
       "needs": {
         "time": "A roofer or surveyor willing to advise or quote",
         "materials": [],
-        "money": { "estimate": null, "raised": null, "note": "Cost depends on the survey" }
+        "money": {
+          "estimate": null,
+          "raised": null,
+          "note": "Cost depends on the survey"
+        }
       }
     },
     {
@@ -40,8 +71,15 @@
       "why": "A fresh room is nicer for members and makes the function room easier to hire.",
       "needs": {
         "time": "Painters and helpers for a few weekend working parties",
-        "materials": ["Paint", "Brushes, rollers and dust sheets"],
-        "money": { "estimate": null, "raised": null, "note": "Mostly materials" }
+        "materials": [
+          "Paint",
+          "Brushes, rollers and dust sheets"
+        ],
+        "money": {
+          "estimate": null,
+          "raised": null,
+          "note": "Mostly materials"
+        }
       }
     },
     {
@@ -54,8 +92,14 @@
       "why": "Every section and every visiting team uses them, and they need investment.",
       "needs": {
         "time": "Tradespeople willing to advise or help: plumbers, joiners, tilers",
-        "materials": ["Fittings and fixtures, once a plan is agreed"],
-        "money": { "estimate": null, "raised": null, "note": "Likely to need a grant as well as donations" }
+        "materials": [
+          "Fittings and fixtures, once a plan is agreed"
+        ],
+        "money": {
+          "estimate": null,
+          "raised": null,
+          "note": "Likely to need a grant as well as donations"
+        }
       }
     }
   ]
