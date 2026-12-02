@@ -447,3 +447,43 @@ body.s-badminton { --hero: var(--hero-badminton); --accent: var(--badminton); --
 /* tennis: policy list in two columns */
 .policies { columns: 2 220px; column-gap: 28px; margin: 0; padding-left: 20px; }
 .policies li { margin-bottom: 6px; break-inside: avoid; }
+
+/* ---------- Matched to the live lacrosse site (mellor-connect-lacrosse.vercel.app) ----------
+   Two-row header (brand and buttons, then the uppercase nav), round white crest, wordmark and
+   strapline on one line, dismissable note bar, black footer, tab bar in the hero colour. */
+.demo { background: #1A1200; color: #FFE0A0; font-size: 13px; padding: 0; }
+.demo .wrap { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+.demo .wrap span { flex: 1 1 auto; min-width: 0; }
+.demo-x { flex: none; font: 400 22px/1 var(--body); width: 44px; height: 40px; background: none; border: 0; color: #FFE0A0; cursor: pointer; border-radius: 8px; margin-right: -10px; }
+.demo-x:hover { background: rgba(255,255,255,.08); }
+.demo.off { display: none; }
+.top .wrap { flex-wrap: wrap; row-gap: 4px; min-height: 0; padding-block: 8px 0; }
+.brand { min-height: 52px; }
+.brand .crest { width: 44px; height: 44px; border-radius: 50%; background: #fff; object-fit: contain; padding: 3px; }
+.brand .nm, .brand .sb { display: inline; }
+.brand .sb { margin-left: 6px; }
+.hdr-ctas { display: flex; gap: 8px; margin-left: auto; }
+.hdr-cta { min-height: 44px; display: inline-flex; align-items: center; padding: 8px 14px; font-size: 13px; }
+.hdr-cta.alt { background: #fff; color: #0B0B0B; }
+.hdr-cta.alt:hover { background: #fff; color: #0B0B0B; filter: brightness(.94); }
+.nav { order: 3; width: 100%; flex-wrap: nowrap; overflow-x: auto; gap: 4px; padding-bottom: 6px; scrollbar-width: none; }
+.nav::-webkit-scrollbar { display: none; }
+.nav a { min-height: 44px; padding: 8px 9px; white-space: nowrap; }
+.foot { background: var(--black); color: #CFC6C6; border-top: 0; }
+.foot a { color: #F1ECEC; }
+.foot li a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+.foot li { margin: 0; }
+.foot .sections { border-top-color: rgba(255,255,255,.14); }
+@media (max-width: 760px) {
+  .top .wrap { padding-block: 8px; flex-wrap: nowrap; }
+  .demo { font-size: 12.5px; }
+  .demo strong { display: none; }
+  .demo .wrap span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .brand .sb { display: none; }
+  .hdr-cta.alt { display: none; }
+  .nav { order: 0; width: auto; flex-wrap: nowrap; overflow: auto; padding-bottom: 14px; }
+  .nav a { white-space: normal; }
+  .tabbar { padding: 6px 6px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar a, .tabbar button { border-radius: 10px; min-height: 52px; }
+  .tabbar [aria-current="page"] { box-shadow: none; background: rgba(255,255,255,.1); }
+}
