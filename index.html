@@ -10,18 +10,17 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
+<div class="demo"><div class="wrap"><strong>Note</strong> Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/logos/club-header.jpg" width="112" height="58" alt="Mellor Sports Club, home"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="/"><img class="crest" src="/assets/logos/crest.png" width="40" height="40" alt=""><span><span class="nm">Mellor Sports Club</span><span class="sb">Longhurst Lane &middot; Mellor</span></span></a>
     <nav class="nav" id="nav" aria-label="Main"><a href="/" aria-current="page">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html">What&rsquo;s on</a><a href="/events.html">Events</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+    <a class="hdr-cta" href="/#sports">Join a sport</a>
   </div>
 </header>
 <main id="main">
 
 <section class="hero on-navy">
-  <svg class="ground" viewBox="0 0 560 260" aria-hidden="true"><path d="M0 200 Q140 150 280 170 T560 140 V260 H0Z" fill="#0A2B5E"/><rect x="250" y="112" width="190" height="62" fill="#123A73"/><rect x="236" y="100" width="218" height="14" fill="#1B4A88"/><rect x="270" y="128" width="30" height="22" fill="#2B5672"/><rect x="316" y="128" width="30" height="22" fill="#2B5672"/><rect x="362" y="128" width="30" height="22" fill="#2B5672"/><circle cx="500" cy="118" r="34" fill="#0E3166"/><rect x="497" y="140" width="6" height="40" fill="#0E3166"/></svg>
   <div class="wrap hero-grid">
     <div class="hero-main">
     <p class="eyebrow">Longhurst Lane, Mellor</p>
@@ -70,6 +69,15 @@
         </ul>
       </noscript>
     </div>
+  </div>
+</section>
+
+<section class="stats" aria-label="The club in numbers">
+  <div class="wrap">
+    <div><strong>4</strong><span>Sports on one ground</span></div>
+    <div><strong>15</strong><span>Lacrosse teams, senior and junior</span></div>
+    <div><strong>4</strong><span>Tennis courts, two floodlit</span></div>
+    <div><strong>100</strong><span>People in the function room</span></div>
   </div>
 </section>
 
@@ -140,9 +148,10 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <img class="foot-logo" src="/assets/logos/club.jpg" width="200" height="125" alt="Mellor Sports Club: supporting community sport" loading="lazy">
+        <h3>Mellor Sports Club</h3>
         <p>215 Longhurst Lane, Mellor, Stockport SK6 5PN</p>
         <p><a data-club-email href="mailto:mellorsportsclub@hotmail.com">mellorsportsclub@hotmail.com</a><br><a data-club-phone href="tel:07541800108">07541 800108</a></p>
+        <p><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></p>
       </div>
       <div>
         <h3>Our sports</h3>
@@ -157,16 +166,28 @@
           <li><a href="/whats-on.html">What&rsquo;s on</a></li>
           <li><a href="/events.html">Events and socials</a></li>
           <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Support the club</h3>
+        <ul>
           <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
           <li><a href="/mellor-100-club.html">Mellor 100 Club</a></li>
-          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
-          <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
         </ul>
       </div>
     </div>
+    <p class="sections">Section websites: <a href="https://mellor-connect-lacrosse.vercel.app/" rel="noopener">Mellor Lacrosse</a> &middot; <a href="https://mellor.play-cricket.com/" rel="noopener">Mellor Cricket</a> &middot; <a href="https://clubspark.lta.org.uk/mellorltc" rel="noopener">Mellor Tennis</a> &middot; <a href="https://mellor.nautilushq.co.uk/" rel="noopener">Mellor Badminton</a></p>
     <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results; badminton league matches from the Stockport &amp; District Badminton League.</p>
   </div>
 </footer>
+<nav class="tabbar" aria-label="Main, mobile">
+  <a href="/" data-t="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>Home</span></a>
+  <a href="/#sports" data-t="/#sports"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 9.5c3.2 1 5.4 3.4 6.2 10.6M20.2 14.5c-3.2-1-5.4-3.4-6.2-10.6"/></svg><span>Sports</span></a>
+  <a href="/whats-on.html" data-t="/whats-on.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>What&rsquo;s on</span></a>
+  <a href="/events.html" data-t="/events.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg><span>Events</span></a>
+  <button type="button" class="tb-more" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>More</span></button>
+</nav>
 <script type="module">
 import { config, loadCalendar, esc, safeUrl, timetableHTML, daysLeft, socialHTML, $ } from '/assets/site.js';
 import { isSocial, londonParts } from '/assets/calendar-core.js';

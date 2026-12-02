@@ -8,12 +8,21 @@ export const safeUrl = (u) => (/^https?:\/\//i.test(u || '') ? u : '');
 let configP;
 export const config = () => (configP ||= fetch('/data/config.json').then((r) => r.json()));
 
-// menu on small screens
-const btn = $('.menu-btn');
-if (btn) btn.addEventListener('click', () => {
-  const nav = $('#nav'); const open = nav.classList.toggle('open');
-  btn.setAttribute('aria-expanded', String(open));
-});
+// phones: the bottom tab bar (as on the lacrosse site); "More" opens the full menu as a sheet
+const more = $('.tb-more');
+if (more) {
+  const nav = $('#nav');
+  const close = () => { nav.classList.remove('open'); more.setAttribute('aria-expanded', 'false'); };
+  more.addEventListener('click', () => { const open = nav.classList.toggle('open'); more.setAttribute('aria-expanded', String(open)); });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+  // mark the current tab
+  const here = location.pathname.replace(/\.html$/, '') || '/';
+  document.querySelectorAll('.tabbar a[data-t]').forEach((a) => {
+    const t = a.dataset.t.replace(/\.html$/, '');
+    if (t === here || (t === '/#sports' && document.body.className.startsWith('s-'))) a.setAttribute('aria-current', 'page');
+  });
+}
 
 // the whole club calendar: the server's merged feed, or (if that is unreachable) the regular sessions only
 export async function loadCalendar(days = 120) {

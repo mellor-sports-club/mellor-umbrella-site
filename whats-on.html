@@ -10,12 +10,12 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="draft">Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div>
+<div class="demo"><div class="wrap"><strong>Note</strong> Draft site for Mellor Sports Club. It has not yet been agreed by the club committee.</div></div>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/assets/logos/club-header.jpg" width="112" height="58" alt="Mellor Sports Club, home"></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+    <a class="brand" href="/"><img class="crest" src="/assets/logos/crest.png" width="40" height="40" alt=""><span><span class="nm">Mellor Sports Club</span><span class="sb">Longhurst Lane &middot; Mellor</span></span></a>
     <nav class="nav" id="nav" aria-label="Main"><a href="/">Home</a><a href="/#sports">Our sports</a><a href="/whats-on.html" aria-current="page">What&rsquo;s on</a><a href="/events.html">Events</a><a href="/clubhouse.html">Clubhouse &amp; hire</a><a href="/keep-the-club.html">Help the club</a><a href="/mellor-2035.html">Mellor 2035</a></nav>
+    <a class="hdr-cta" href="/#sports">Join a sport</a>
   </div>
 </header>
 <main id="main">
@@ -78,9 +78,10 @@
   <div class="wrap">
     <div class="cols">
       <div>
-        <img class="foot-logo" src="/assets/logos/club.jpg" width="200" height="125" alt="Mellor Sports Club: supporting community sport" loading="lazy">
+        <h3>Mellor Sports Club</h3>
         <p>215 Longhurst Lane, Mellor, Stockport SK6 5PN</p>
         <p><a data-club-email href="mailto:mellorsportsclub@hotmail.com">mellorsportsclub@hotmail.com</a><br><a data-club-phone href="tel:07541800108">07541 800108</a></p>
+        <p><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></p>
       </div>
       <div>
         <h3>Our sports</h3>
@@ -95,16 +96,28 @@
           <li><a href="/whats-on.html">What&rsquo;s on</a></li>
           <li><a href="/events.html">Events and socials</a></li>
           <li><a href="/clubhouse.html">Clubhouse &amp; hire</a></li>
+          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Support the club</h3>
+        <ul>
           <li><a href="/keep-the-club.html">Keep the club at its best</a></li>
           <li><a href="/mellor-100-club.html">Mellor 100 Club</a></li>
-          <li><a href="/mellor-2035.html">Mellor 2035</a></li>
-          <li><a href="https://www.facebook.com/MellorSportsClub" rel="noopener">Facebook</a></li>
         </ul>
       </div>
     </div>
+    <p class="sections">Section websites: <a href="https://mellor-connect-lacrosse.vercel.app/" rel="noopener">Mellor Lacrosse</a> &middot; <a href="https://mellor.play-cricket.com/" rel="noopener">Mellor Cricket</a> &middot; <a href="https://clubspark.lta.org.uk/mellorltc" rel="noopener">Mellor Tennis</a> &middot; <a href="https://mellor.nautilushq.co.uk/" rel="noopener">Mellor Badminton</a></p>
     <p class="legal">Mellor Sports Club is a registered Community Amateur Sports Club. This site uses no cookies and no tracking. Lacrosse fixtures come from England Lacrosse Fixtures &amp; Results; badminton league matches from the Stockport &amp; District Badminton League.</p>
   </div>
 </footer>
+<nav class="tabbar" aria-label="Main, mobile">
+  <a href="/" data-t="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10.5V20h13v-9.5"/></svg><span>Home</span></a>
+  <a href="/#sports" data-t="/#sports"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.8 9.5c3.2 1 5.4 3.4 6.2 10.6M20.2 14.5c-3.2-1-5.4-3.4-6.2-10.6"/></svg><span>Sports</span></a>
+  <a href="/whats-on.html" data-t="/whats-on.html"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>What&rsquo;s on</span></a>
+  <a href="/events.html" data-t="/events.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg><span>Events</span></a>
+  <button type="button" class="tb-more" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg><span>More</span></button>
+</nav>
 <script type="module" src="/assets/whats-on.js"></script>
 </body>
 </html>
