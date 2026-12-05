@@ -118,8 +118,8 @@ function renderStatus() {
       const bad = lax.filter((s) => !s.ok);
       bits.push(`Lacrosse fixtures from England Lacrosse Fixtures &amp; Results${bad.length ? ` (${bad.length} team${bad.length > 1 ? 's' : ''} not reachable just now)` : ''}.`);
     }
-    const bad = (data.sources || []).find((s) => s.id === 'bad-stockport');
-    if (bad && bad.ok) bits.push('Badminton league matches from the Stockport &amp; District Badminton League; it publishes dates but not start times.');
+    const bad = (data.sources || []).find((s) => s.id === 'badminton');
+    if (bad && bad.ok) bits.push('Badminton matches from Mellor Badminton Club&rsquo;s fixtures calendar.');
     for (const s of (data.sources || []).filter((s) => !s.id.startsWith('lax-') && s.id !== 'regular' && !s.ok)) bits.push(`${esc(s.name)} isn&rsquo;t reachable just now.`);
     if (data.generated) bits.push(`Updated ${new Date(data.generated).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/London' })}.`);
   }

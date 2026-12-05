@@ -142,3 +142,18 @@ test('club events from data/events.json are socials, in range only, with price a
   assert.ok(!isSocial({ kind: 'match', regular: false }));
   assert.ok(!isSocial({ kind: 'event', regular: true }));
 });
+
+test('the badminton club feed: reminders ignored, teams renamed, venues on one line, home venue filled in', () => {
+  const alarm = (text) => ['BEGIN:VALARM', 'TRIGGER:-P1D', 'ACTION:DISPLAY', `DESCRIPTION:${text}`, 'END:VALARM'];
+  const text = ics(
+    ev(['UID:h', 'DTSTART:20261210T190000', 'DTEND:20261210T230000', 'SUMMARY:Stockport A v Alderley Park C', 'DESCRIPTION:', 'LOCATION:',
+      'URL:https://www.google.co.uk/maps/dir/?api=1&destination=53.393212,-2.037815', ...alarm('Stockport A v Alderley Park C tomorrow at 7:00PM')]),
+    ev(['UID:a', 'DTSTART:20261215T200000', 'DTEND:20261215T230000', 'SUMMARY:Medlock A v Tameside B', 'DESCRIPTION:Starts on 2 court(s)',
+      'LOCATION:Everybody Sport and Recreation Centre \\nAlderley Park \\nMacclesfield \\nSK10 4TG', ...alarm('Medlock A v Tameside B tomorrow at 8:00PM')]),
+  );
+  const src = { id: 'badminton', sport: 'badminton', kind: 'match', where: 'Mellor Sports Club', link: 'https://example.org/',
+    rename: { pattern: '\\b(Stockport|Tameside) ([A-Z])\\b', to: 'Mellor $2 ($1)' } };
+  const [home, away] = sortEvents(eventsFromICS(text, src, '2026-12-01', '2026-12-31'));
+  assert.deepEqual([home.title, home.start, home.end, home.place, home.where, home.note], ['Mellor A (Stockport) v Alderley Park C', '19:00', '23:00', 'home', 'Mellor Sports Club', '']);
+  assert.deepEqual([away.title, away.place, away.where, away.note], ['Medlock A v Mellor B (Tameside)', 'away', 'Everybody Sport and Recreation Centre, Alderley Park, Macclesfield, SK10 4TG', 'Starts on 2 court(s)']);
+});

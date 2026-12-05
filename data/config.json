@@ -39,11 +39,11 @@
     {
       "id": "badminton",
       "name": "Badminton",
-      "since": "1950s",
-      "line": "Club nights on the sprung floor in the hall, junior coaching, and teams in two local leagues.",
-      "url": "https://mellor.nautilushq.co.uk/",
-      "cta": "Mellor Badminton",
-      "logo": "/assets/logos/badminton.png"
+      "since": "1953",
+      "line": "A friendly club for social and league badminton: a Monday club night, coached junior sessions, and four teams in two local leagues.",
+      "url": "https://mellorbadminton.org.uk/",
+      "cta": "The Mellor Badminton website",
+      "logo": "/assets/logos/badminton.svg"
     }
   ],
   "consultation": {
