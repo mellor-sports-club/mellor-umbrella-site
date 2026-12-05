@@ -36,7 +36,7 @@ How each part of the club feeds the calendar:
 | **Lacrosse** | 13 team calendar feeds from the lacrosse site (England Lacrosse Fixtures & Results) | Live |
 | **Tennis** | A ClubSpark calendar link if ClubSpark offers one; otherwise the club calendar with `[Tennis]` | Waiting on the tennis section |
 | **Cricket** | Play-Cricket's fixtures API, which needs a club officer to sign the ECB's agreement for a key; until then the club calendar with `[Cricket]` | Waiting on the cricket section |
-| **Badminton** | A calendar link from the badminton section's own site; until then the club calendar with `[Badminton]` | Waiting on the badminton site |
+| **Badminton** | Mellor Badminton Club's all-fixtures calendar, `mellorbadminton.org.uk/ics/MellorFixtures.ics`: both leagues, with start times | Live |
 | **The club** | The club's shared Google Calendar, kept by committee members and volunteers: club events, socials, working parties, and anything a section can't publish | Waiting for the club to create it |
 | **Clubhouse bookings** | The booking system's calendar feed, with every title replaced by "Function room booked" so no hirer is named | Waiting for a booking system |
 | **Regular sessions** | `data/regular.json`, for sessions no feed covers yet | Live |
@@ -75,15 +75,14 @@ See `CONTRIBUTING.md` for how to make a change.
 
 ## Logos
 
-`assets/logos/` holds the club and section logos, copied from the club's own websites (mellorsportsclub.com, December 2026), trimmed and resized. Each section can replace its file with a better original at any time; keep the same file name.
+`assets/logos/` holds the club and section logos, copied from the club's own websites (mellorsportsclub.com, December 2026), trimmed and resized. Each section can replace its file with a better original at any time; keep the same file name. The badminton logo, `badminton.svg`, is the badminton club's vector redraw of its logo (December 2026), from the badminton club's new website.
 
 ## Where the calendar comes from (December 2026)
 
 | Section | Source | Status |
 | --- | --- | --- |
 | Lacrosse | Team calendars on the Mellor Lacrosse website (from England Lacrosse Fixtures & Results) | Connected |
-| Badminton | Stockport & District Badminton League calendar, filtered to Mellor A and B | Connected. Dates only, no start times. The address carries the season: update it each September |
-| Badminton | Tameside League | Not connected: its calendar link currently returns placeholder entries ("undefined vs undefined") |
+| Badminton | Mellor Badminton Club's all-fixtures calendar, covering its Stockport & District and Tameside league teams | Connected, with start times. The club keeps the address working for members who subscribe to it. The feed calls the teams "Stockport A", "Tameside B" and so on; the calendar shows them as "Mellor A (Stockport)" |
 | Cricket | Play-Cricket | Not connected: no calendar link; the fixtures API needs an ECB key requested by a club officer. No fixtures until April |
 | Tennis | ClubSpark; socials on Ticket Tailor | Not connected: neither publishes a calendar link. Ticket Tailor lists no events at present |
 | Club | The club's own Google Calendar | Waiting for the committee to set one up |

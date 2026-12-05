@@ -72,10 +72,15 @@ function parseWhen(value, params) {
 export function parseICS(text) {
   const out = [];
   let ev = null;
+  let inner = 0;   // depth inside a component nested in the event, such as a reminder (VALARM)
   for (const raw of unfold(text)) {
-    if (raw === 'BEGIN:VEVENT') { ev = { exdates: new Set() }; continue; }
+    if (raw === 'BEGIN:VEVENT') { ev = { exdates: new Set() }; inner = 0; continue; }
     if (raw === 'END:VEVENT') { if (ev && ev.start) out.push(ev); ev = null; continue; }
     if (!ev) continue;
+    // a reminder has its own DESCRIPTION ("... tomorrow at 7:00PM"), which must not replace the event's
+    if (raw.startsWith('BEGIN:')) { inner++; continue; }
+    if (raw.startsWith('END:')) { inner = Math.max(0, inner - 1); continue; }
+    if (inner) continue;
     const l = parseLine(raw); if (!l) continue;
     switch (l.name) {
       case 'UID': ev.uid = l.value; break;
@@ -160,8 +165,9 @@ function stripTag(summary) {
   return m ? { tag: m[1].toLowerCase(), title: m[2] } : { tag: null, title: String(summary || '').trim() };
 }
 
-// map links and stray whitespace add nothing on the calendar
-const cleanWhere = (loc) => String(loc || '').replace(/\s*https?:\/\/\S+/g, '').replace(/\s+/g, ' ').trim();
+// map links and stray whitespace add nothing on the calendar; an address over several lines becomes one line
+const cleanWhere = (loc) => String(loc || '').replace(/\s*https?:\/\/\S+/g, '')
+  .split(/\s*\n\s*/).filter(Boolean).join(', ').replace(/\s+/g, ' ').replace(/,(\s*,)+/g, ',').trim();
 
 export function eventsFromICS(text, source, from, to) {
   const all = parseICS(text);
@@ -180,7 +186,9 @@ export function eventsFromICS(text, source, from, to) {
       if (source.include && !new RegExp(source.include, 'i').test(tagged)) continue;   // e.g. a whole league's feed: keep Mellor's matches
       if (source.exclude && new RegExp(source.exclude, 'i').test(tagged)) continue;    // e.g. committee meetings in a section's calendar
       const tbc = !inst.start.time && /\s*[-–]\s*time (tbc|to be confirmed)\s*$/i.test(tagged);
-      const raw = tbc ? tagged.replace(/\s*[-–]\s*time (tbc|to be confirmed)\s*$/i, '') : tagged;
+      const untimed = tbc ? tagged.replace(/\s*[-–]\s*time (tbc|to be confirmed)\s*$/i, '') : tagged;
+      // e.g. the badminton club's feed names its teams by league ("Stockport A"); say they're Mellor's
+      const raw = source.rename ? untimed.replace(new RegExp(source.rename.pattern, 'g'), source.rename.to) : untimed;
       const cats = [...(inst.categories || []), ...(tag ? [tag] : [])];
       const title = source.redact ? source.redact : raw || 'Event';
       out.push({

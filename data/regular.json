@@ -1,14 +1,18 @@
 {
   "_about": "Regular weekly sessions at the club. Only times a section has published are given; where none is published, start is left empty and 'when' says roughly when, so the calendar never shows a guessed time. Each section should check its entries. Use 'from' and 'until' (YYYY-MM-DD) for seasonal sessions and 'except' for dates a session is off.",
   "sessions": [
-    { "id": "bad-club-night", "day": "Mon", "start": "", "when": "Evening", "sport": "badminton", "kind": "session",
-      "title": "Badminton club night", "where": "Sports hall", "note": "Senior session on the sprung floor. Visitors welcome. Ask the badminton section for times." },
-    { "id": "bad-over-50s", "day": "Tue", "start": "", "when": "Morning", "sport": "badminton", "kind": "session",
-      "title": "Over-50s badminton", "where": "Sports hall", "note": "Ask the badminton section for times." },
-    { "id": "bad-junior-wed", "day": "Wed", "start": "", "when": "Evening", "sport": "badminton", "kind": "session", "junior": true,
-      "title": "Junior badminton coaching", "where": "Sports hall", "note": "Ask the badminton section for times." },
-    { "id": "bad-junior-thu", "day": "Thu", "start": "", "when": "Evening", "sport": "badminton", "kind": "session", "junior": true,
-      "title": "Junior badminton coaching", "where": "Sports hall", "note": "Ask the badminton section for times." },
+    { "id": "bad-junior-beginners-1", "day": "Mon", "start": "17:00", "end": "18:00", "sport": "badminton", "kind": "session", "junior": true,
+      "title": "Junior badminton: beginners", "where": "Sports hall", "note": "Coached by a Badminton England accredited coach." },
+    { "id": "bad-junior-intermediates", "day": "Mon", "start": "18:00", "end": "19:00", "sport": "badminton", "kind": "session", "junior": true,
+      "title": "Junior badminton: intermediates", "where": "Sports hall", "note": "Coached by a Badminton England accredited coach." },
+    { "id": "bad-junior-beginners-2", "day": "Mon", "start": "19:00", "end": "20:00", "sport": "badminton", "kind": "session", "junior": true,
+      "title": "Junior badminton: beginners", "where": "Sports hall", "note": "Coached by a Badminton England accredited coach." },
+    { "id": "bad-club-night", "day": "Mon", "start": "20:00", "sport": "badminton", "kind": "session",
+      "title": "Badminton club night", "where": "Sports hall", "note": "8pm until late. Members and visitors welcome: £2 for members, £5 for visitors, shuttles provided." },
+    { "id": "bad-morning-club", "day": "Tue", "start": "10:00", "end": "12:00", "sport": "badminton", "kind": "session",
+      "title": "Badminton Morning Club", "where": "Sports hall", "note": "" },
+    { "id": "bad-over-50s", "day": "Tue", "start": "14:00", "end": "17:00", "sport": "badminton", "kind": "session",
+      "title": "Over-50s badminton", "where": "Sports hall", "note": "" },
     { "id": "ten-floodlit-fri", "day": "Fri", "start": "18:30", "sport": "tennis", "kind": "session",
       "title": "Floodlit courts free to members", "where": "Tennis courts", "note": "Juniors have the courts before 6.30pm." }
   ]
